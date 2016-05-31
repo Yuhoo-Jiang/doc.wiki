@@ -4,6 +4,7 @@
         - 20160514-版本1.0:
         - 20160517-版本1.1:增加订单创建接口
         - 20160520-版本1.2:增加订单支付查询接口
+        - 20160530-版本1.3:增加推送接口，订单列表查询接口
 ##  统一定义说明       
 
 #### - 响应Code说明
@@ -22,7 +23,7 @@
 </table>
         
 ##  1. 订单创建接口
-    - URL：http://domain/services/payment/order/create
+    - URL：http://120.76.43.225:8081/bizServer/services/payment/order/create
     
     - 请求类型：POST
     
@@ -93,14 +94,14 @@
 
 
 ##  2. 支付宝支付异步通知接口 ###
-    - URL：http://domain/services/payment/order/notify/alipay
+    - URL：http://120.76.43.225:8081/bizServer/services/payment/order/notify/alipay
 
 ##  3. 微信支付异步通知接口 ###
-    - URL：http://domain/services/payment/order/notify/tenpay
+    - URL：http://120.76.43.225:8081/bizServer/services/payment/order/notify/tenpay
 
 
 ##  4. 订单列表接口 ###
-    - URL：http://domain/services/payment/order/list
+    - URL：http://120.76.43.225:8081/bizServer/services/payment/order/list
     
     - 请求类型：GET
     
@@ -141,27 +142,38 @@
 <tr>
 <td>orders</td><td> 订单列表集合，见Order对象说明</td>
 </tr>
-<tr><td>totalCount</td><td> 总订单数</td>
-</tr>
 </tbody>
 </table>
 
     {
-        code: 200
-        totalCount:16
-        orders:[
-            {
-                sysTradeNo:'2016051408125112345'
-                ,user:'user20019'
-                ,imei:'135265354875'
-                ,quantity: 6
-                ,price:'5.00'
-                ,totalAmount:'30.00'
-                ,description:'续费充值：6个月'
-                ,crateTime:''
-            }
-        ]
-    }
+	    "code": "200",
+	    "orders": [
+	        {
+	            "createTime": "2016-05-30 22:12:31",
+	            "description": "续费充值（RMB）：5.00",
+	            "imei": "1123123",
+	            "price": "5.00",
+	            "quantity": 1,
+	            "sysTradeNo": "2016053022123133595",
+	            "thirdPayType": "支付宝",
+	            "totalAmount": "5.00",
+	            "tradeStateResult": "待支付",
+	            "user": "andy"
+	        },
+	        {
+	            "createTime": "2016-05-30 22:12:30",
+	            "description": "续费充值（RMB）：5.00",
+	            "imei": "1123123",
+	            "price": "5.00",
+	            "quantity": 1,
+	            "sysTradeNo": "2016053022123066297",
+	            "thirdPayType": "支付宝",
+	            "totalAmount": "5.00",
+	            "tradeStateResult": "待支付",
+	            "user": "andy"
+	        }
+	    ]
+	}
 
 
     
@@ -169,36 +181,39 @@
 
 <table>
 <thead>
-<th>参数 </th><th> 参数名称</th>
+<th>属性 </th><th> 属性名称</th>
 </thead>
 <tbody>
 <tr>
-<td>sysTradeNo</td><td> 内部订单号
+<td>sysTradeNo</td><td> 内部订单号</td></tr>
 <tr>
-<td>user</td><td> 用户ID</td>
+<td>user</td><td> 用户ID</td></tr>
 <tr>
-<td>imei</td><td> 终端号</td>
+<td>imei</td><td> 终端号</td></tr>
 <tr>
-<td>quantity</td><td> 数量</td>
+<td>quantity</td><td> 数量</td></tr>
 <tr>
-<td>price</td><td> 单价</td>
+<td>price</td><td> 单价</td></tr>
 <tr>
-<td>totalAmount</td><td> 总金额</td>
+<td>totalAmount</td><td> 总金额</td></tr>
 <tr>
-<td>description</td><td> 订单描述</td>
+<td>description</td><td> 订单描述</td></tr>
 <tr>
-<td>createTime</td><td>订单创建时间</td>
+<td>thirdPayType</td><td>支付平台</td>
+</tr>
 <tr>
-<td>tradeNo</td><td>支付平台订单号</td>
+<td>createTime</td><td>订单创建时间</td></tr>
 <tr>
-<td>tradeState</td><td>交易结果</td>
+<td>tradeNo</td><td>支付平台订单号</td></tr>
+<tr>
+<td>tradeStateResult</td><td>交易结果</td>
 </tr>
 
 </tbody>
 </table>
 
 ##  5. 订单支付结果查询接口 ###
-    - URL：http://domain/services/payment/order/queryPayState
+    - URL：http://120.76.43.225:8081/bizServer/services/payment/order/queryPayState
     
     - 请求类型：GET
     
@@ -244,6 +259,70 @@
 	    "state": false
 	}
 
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+
+##  6. 消息推送接口
+    - URL：http://120.76.43.225:8081/bizServer/services/push/toList
+    
+    - 请求类型：POST
+    
+    - 其他说明：推消息到设备
+    
+
+### - 请求参数
+
+#### - 公用参数
+
+<table>
+<thead>
+<th>参数</th> <th>参数名称</th> <th>允许为空</th><th>参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>notifyType</td><td>通知类型</td><td> N </td><td> leaveArea：离开安全区</br>
+comeArea: 进入安全区域</br>
+sos: sos通知</br>
+lowPower: 低电量通知</br>
+atSchool: 到校提醒</br>
+</td></tr>
+<tr>
+<td>clientList</td><td> 客户端ID列表</td><td> N </td><td> JSON数组,如：["1234567","2345678"]</td>
+</tr>
+<tr>
+<td>name</td><td>学生名称</td><td> N </td><td>如：小强</td></tr>
+</table>
+
+
+#### - 私有参数
+<table>
+<thead>
+<th>参数</th> <th>参数名称</th> <th>允许为空</th><th>参数说明</th>
+</thead>
+<tbody>
+
+<tr>
+<td>address</td><td> 安全区域名</td><td> N </td><td> 仅leaveArea或comeArea通知类型时需要，如：重庆</td></tr>
+<tr>
+<td>time</td><td>指定的时间</td><td> N </td><td>仅atSchool通知类型时需要，如：08:20</td>
+</tr>
+</table>
+### - 参数格式
+    {
+        notifyType:'leaveArea'
+        ,clientList:['135265354875']
+        ,name: '小强'
+        ,address:'沙坪坝'
+    }
+    
+### - 请求响应数据格式
+	{
+	    "code":200,
+		"message":""
+	}
 
 ### - 错误描述
 	
