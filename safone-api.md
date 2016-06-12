@@ -24,7 +24,7 @@
 </table>
         
 ##  1. 订单创建接口
-    - URL：http://120.76.43.225:8081/bizServer/services/payment/order/create
+    - URL：http://120.76.43.225:8081/bizServer/service/payment/order/create
     
     - 请求类型：POST
     
@@ -95,14 +95,14 @@
 
 
 ##  2. 支付宝支付异步通知接口 ###
-    - URL：http://120.76.43.225:8081/bizServer/services/payment/order/notify/alipay
+    - URL：http://120.76.43.225:8081/bizServer/service/payment/order/notify/alipay
 
 ##  3. 微信支付异步通知接口 ###
-    - URL：http://120.76.43.225:8081/bizServer/services/payment/order/notify/tenpay
+    - URL：http://120.76.43.225:8081/bizServer/service/payment/order/notify/tenpay
 
 
 ##  4. 订单列表接口 ###
-    - URL：http://120.76.43.225:8081/bizServer/services/payment/order/list
+    - URL：http://120.76.43.225:8081/bizServer/service/payment/order/list
     
     - 请求类型：GET
     
@@ -214,7 +214,7 @@
 </table>
 
 ##  5. 订单支付结果查询接口 ###
-    - URL：http://120.76.43.225:8081/bizServer/services/payment/order/queryPayState
+    - URL：http://120.76.43.225:8081/bizServer/service/payment/order/queryPayState
     
     - 请求类型：GET
     
@@ -267,7 +267,7 @@
 
 
 ##  6. 消息推送接口
-    - URL：http://120.76.43.225:8081/bizServer/services/push/toList
+    - URL：http://120.76.43.225:8081/bizServer/service/push/toList
     
     - 请求类型：POST
     
