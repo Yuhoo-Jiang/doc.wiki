@@ -293,7 +293,7 @@ atSchool: 到校提醒</br>
 powerOff: 设备关机提醒</br>
 </td></tr>
 <tr>
-<td>clientList</td><td> 客户端ID列表</td><td> N </td><td> JSON数组,如：["1234567","2345678"]</td>
+<td>clientList</td><td> 客户端ID列表</td><td> N </td><td> 多个client使用分号隔开,如："1234567;2345678"</td>
 </tr>
 <tr>
 <td>name</td><td>对象名称</td><td> N </td><td>学生名称或设备名称，如：小强、设备A</td></tr>
