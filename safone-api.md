@@ -1,5 +1,5 @@
 ## 文档说明
-    - 版本：1.5
+    - 版本：1.6
     - 更新说明：
         - 20160514-版本1.0:
         - 20160517-版本1.1:增加订单创建接口
@@ -7,6 +7,7 @@
         - 20160530-版本1.3:增加推送接口，订单列表查询接口
         - 20160608-版本1.4:增加推送接口增加关机消息类型
         - 20160614-版本1.5:推送接口支持JSON参数
+        - 20160616-版本1.6:增加头像上传(NO.7)、个人信息修改(NO.8)接口
 ##  统一定义说明       
 
 #### - 响应Code说明
@@ -326,6 +327,139 @@ powerOff: 设备关机提醒</br>
 	    "code":200,
 		"message":""
 	}
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+##  7. 用户头像上传接口
+    - URL：http://120.76.43.225:8081/bizServer/service/user/profile/uploadPhoto
+    
+    - 请求类型：POST
+    
+    - 其他说明：
+	    - Form表单需指定multipart/form-data
+    
+
+### - 请求参数
+
+<table>
+<thead>
+<th>参数</th> <th>参数名称</th> <th>允许为空</th><th>参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>file</td><td>图片数据</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>imei</td><td>终端ID</td><td> N </td><td></td>
+</tr>
+</table>
+
+### - 请求响应数据格式
+	{
+		"code":"200"
+		,"message":""
+		,"path":"http://120.76.43.225:8081//pohto/20160616164405322.jpg"
+	}
+
+### - 请求响应参数及格式
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td> 响应码,见Code说明</td>
+</tr>
+<tr>
+<td>path</td><td>图片的访问路径</td>
+</tr>
+</tbody>
+</table>
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+
+##  8. 用户个人信息接口
+    - URL：http://120.76.43.225:8081/bizServer/service/user/profile/update
+    
+    - 请求类型：POST
+    
+    - 其他说明：
+	    
+    
+
+### - 请求参数
+
+<table>
+<thead>
+<th>参数</th> <th>参数名称</th> <th>允许为空</th><th>参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>imei</td><td>终端编号</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>username</td><td>姓名</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>nickname</td><td>昵称</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>height</td><td>身高</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>weight</td><td>体重</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>schoolName</td><td>学校名称</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>className</td><td>年级</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>birthday</td><td>生日</td><td> N </td><td>格式：yyyy-MM-dd</td>
+</tr>
+<tr>
+<td>stuNo</td><td>学籍号</td><td> N </td><td></td>
+</tr>
+</table>
+### - 参数格式
+    {
+		"imei":"863879020003979"
+		,"username":"小强"
+		,"nickname":"小强"
+		,"height":120
+		,"weight":60
+		,"schoolName":"实验小学"
+		,"stuNo":"8888888"
+		,"birthday":"2013-06-06"
+		,"className":"二年级"
+	}
+
+### - 请求响应数据格式
+	{
+		"code":"200"
+		,"message":""
+	}
+
+### - 请求响应参数及格式
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td> 响应码,见Code说明</td>
+</tr>
+<tr>
+<td>message</td><td>响应描述</td>
+</tr>
+</tbody>
+</table>
 
 ### - 错误描述
 	
