@@ -43,9 +43,6 @@
 <tr>
 <td>thirdPayType</td><td> 支付渠道</td><td> N </td><td> 第三方支付渠道，1:支付宝，2：微信，3：银联</td></tr>
 <tr>
-<td>user</td><td> 用户ID</td><td> N </td><td> 当前登陆用户ID</td>
-</tr>
-<tr>
 <td>imei</td><td> 终端号</td><td> N </td><td> 当前需充值的终端号</td>
 </tr>
 <tr>
@@ -57,8 +54,7 @@
 </table>
 ### - 参数格式
     {
-        user:'user20019'
-        ,imei:'135265354875'
+        imei:'135265354875'
         ,quantity: 6
         ,thirdPayType:1
         ,clientId:'DEFS8854WDFS895DWDI895'
@@ -125,13 +121,11 @@
 </tr>
 <tr><td>imei</td><td> 终端号</td><td> N </td><td> 当前查询的终端号</td>
 </tr>
-<tr><td>user</td><td> 用户ID</td><td> Y </td><td> 当前登陆用户ID,允许空</td>
-</tr>
 </tbody>
 </table>
 
 ### - 参数格式
-    page=1&pageSize=10&imei=135265354875&user=user20019
+    page=1&pageSize=10&imei=135265354875
     
 ### - 请求响应参数及格式
 <table>
@@ -160,8 +154,7 @@
 	            "sysTradeNo": "2016053022123133595",
 	            "thirdPayType": "支付宝",
 	            "totalAmount": "5.00",
-	            "tradeStateResult": "待支付",
-	            "user": "andy"
+	            "tradeStateResult": "待支付"
 	        },
 	        {
 	            "createTime": "2016-05-30 22:12:30",
@@ -172,8 +165,7 @@
 	            "sysTradeNo": "2016053022123066297",
 	            "thirdPayType": "支付宝",
 	            "totalAmount": "5.00",
-	            "tradeStateResult": "待支付",
-	            "user": "andy"
+	            "tradeStateResult": "待支付"
 	        }
 	    ]
 	}
@@ -189,8 +181,6 @@
 <tbody>
 <tr>
 <td>sysTradeNo</td><td> 内部订单号</td></tr>
-<tr>
-<td>user</td><td> 用户ID</td></tr>
 <tr>
 <td>imei</td><td> 终端号</td></tr>
 <tr>
