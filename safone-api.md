@@ -25,11 +25,16 @@
 </tr>
 </tbody>
 </table>
-        
+## - 消息类型说明
+
+	type属性定义：离开安全区（1）进入安全区（2）sos（3）低电量（4）到校通知（5）关机通知（6） 
+ 
 ##  1. 订单创建接口
     - URL：http://120.76.43.225:8081/bizServer/service/payment/order/create
     
     - 请求类型：POST
+
+	- Content-Type:application/json;charset=utf-8
     
     - 其他说明：调用三方平台支付前需调此接口创建订单
     
@@ -264,8 +269,10 @@
     
     - 请求类型：POST
     
-    - 其他说明：推消息到设备
+	- Content-Type:application/json;charset=utf-8
     
+    - 其他说明：推消息到设备
+    	
 
 ### - 请求参数
 
@@ -379,6 +386,8 @@ powerOff: 设备关机提醒</br>
     
     - 请求类型：POST
     
+	- Content-Type:application/json;charset=utf-8
+    
     - 其他说明：
 	    
     
@@ -460,6 +469,8 @@ powerOff: 设备关机提醒</br>
     - URL：http://120.76.43.225:8081/bizServer/service/client/register
     
     - 请求类型：POST
+
+	- Content-Type:application/json;charset=utf-8
     
     - 其他说明：
 	    
