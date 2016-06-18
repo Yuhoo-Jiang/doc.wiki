@@ -1,5 +1,5 @@
 ## 文档说明
-    - 版本：1.6
+    - 版本：1.7
     - 更新说明：
         - 20160514-版本1.0:
         - 20160517-版本1.1:增加订单创建接口
@@ -8,6 +8,7 @@
         - 20160608-版本1.4:增加推送接口增加关机消息类型
         - 20160614-版本1.5:推送接口支持JSON参数
         - 20160616-版本1.6:增加头像上传(NO.7)、个人信息修改(NO.8)接口
+        - 20160618-版本1.7:增加个推ID注册接口（NO.9)
 ##  统一定义说明       
 
 #### - 响应Code说明
@@ -284,7 +285,7 @@ atSchool: 到校提醒</br>
 powerOff: 设备关机提醒</br>
 </td></tr>
 <tr>
-<td>clientList</td><td> 客户端ID列表</td><td> N </td><td> 多个client使用分号隔开,如："1234567;2345678"</td>
+<td>clientList</td><td> 终端IMEI列表</td><td> N </td><td> 多个IMEI使用分号隔开,如："1234567;2345678"</td>
 </tr>
 <tr>
 <td>name</td><td>对象名称</td><td> N </td><td>学生名称或设备名称，如：小强、设备A</td></tr>
@@ -393,7 +394,7 @@ powerOff: 设备关机提醒</br>
 <td>imei</td><td>终端编号</td><td> N </td><td></td>
 </tr>
 <tr>
-<td>username</td><td>姓名</td><td> N </td><td></td>
+<td>name</td><td>姓名</td><td> N </td><td></td>
 </tr>
 <tr>
 <td>nickname</td><td>昵称</td><td> N </td><td></td>
@@ -420,7 +421,7 @@ powerOff: 设备关机提醒</br>
 ### - 参数格式
     {
 		"imei":"863879020003979"
-		,"username":"小强"
+		,"name":"小强"
 		,"nickname":"小强"
 		,"height":120
 		,"weight":60
@@ -428,6 +429,61 @@ powerOff: 设备关机提醒</br>
 		,"stuNo":"8888888"
 		,"birthday":"2013-06-06"
 		,"className":"二年级"
+	}
+
+### - 请求响应数据格式
+	{
+		"code":"200"
+		,"message":""
+	}
+
+### - 请求响应参数及格式
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td> 响应码,见Code说明</td>
+</tr>
+<tr>
+<td>message</td><td>响应描述</td>
+</tr>
+</tbody>
+</table>
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+##  9. 用户个人信息接口
+    - URL：http://120.76.43.225:8081/bizServer/service/client/register
+    
+    - 请求类型：POST
+    
+    - 其他说明：
+	    
+    
+
+### - 请求参数
+
+<table>
+<thead>
+<th>参数</th> <th>参数名称</th> <th>允许为空</th><th>参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>imei</td><td>终端编号</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>pushId</td><td>个推ID</td><td> N </td><td></td>
+</tr>
+
+</table>
+### - 参数格式
+    {
+		"imei":"863879020003979"
+		,"pushId":"f850dffeb4d2a4432b059f396163092e"
 	}
 
 ### - 请求响应数据格式
