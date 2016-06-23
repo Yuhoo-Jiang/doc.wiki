@@ -1,6 +1,7 @@
 ## 文档说明
-    - 版本：1.9
+    - 版本：2.0
     - 更新说明：
+        - 20160623-版本2.0:增加个人信息获取接口（NO.14)，考勤日志列表接口（NO.15)
         - 20160622-版本1.9:增加获取支付基本信息接口（适用于订单创建前)（NO.13)
         - 20160619-版本1.8:增加消息列表接口（NO.10)，消息状态标记接口（NO.11)，消息删除接口(NO.12)
         - 20160618-版本1.7:增加客户端信息注册接口（NO.9)
@@ -383,7 +384,7 @@ powerOff: 设备关机提醒</br>
 	请参考【统一描述：响应Code说明】
 
 
-##  8. 用户个人信息接口
+##  8. 修改用户个人信息接口
     - URL：http://120.76.43.225:8081/bizServer/service/user/profile/update
     
     - 请求类型：POST
@@ -733,3 +734,173 @@ powerOff: 设备关机提醒</br>
 		,"price":"50.00"
 		,"message":""
 	}
+
+
+##  14. 获取个人信息接口
+    - URL：http://120.76.43.225:8081/bizServer/service/user/profile/get
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+	    
+    
+
+### - 请求参数
+
+<table>
+<thead>
+<th>参数</th> <th>参数名称</th> <th>允许为空</th><th>参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>imei</td><td>终端编号</td><td> N </td><td></td>
+</tr>
+</table>
+### - URL样例
+
+	http://120.76.43.225:8081/bizServer/service/user/profile/get?imei=863879020003979
+
+### - 请求响应数据格式
+	{
+	    "code": "200", 
+	    "data": {
+	        "birthday": "2013-06-06", 
+	        "className": "一年约一班", 
+	        "height": "", 
+	        "id": "602017", 
+	        "imei": "863879020003979", 
+	        "name": "", 
+	        "nickname": "", 
+	        "photoImage": "http://120.76.43.225:8081/photo/20160616180854712.png", 
+	        "schoolName": "内江小学", 
+	        "stuNo": "", 
+	        "weight": ""
+	    }, 
+	    "message": ""
+	}
+
+### - 请求响应参数及格式
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>imei</td><td>终端编号</td>
+</tr>
+<tr>
+<td>name</td><td>姓名</td>
+</tr>
+<tr>
+<td>nickname</td><td>昵称</td>
+</tr>
+<tr>
+<td>height</td><td>身高</td>
+</tr>
+<tr>
+<td>weight</td><td>体重</td>
+</tr>
+<tr>
+<td>schoolName</td><td>学校名称</td>
+</tr>
+<tr>
+<td>className</td><td>年级</td>
+</tr>
+<tr>
+<td>birthday</td><td>生日,格式：yyyy-MM-dd</td>
+</tr>
+<tr>
+<td>stuNo</td><td>学籍号</td>
+</tr>
+<tr>
+<td>photoImage</td><td>头像地址</td>
+</tr>
+</tbody>
+</table>
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+
+##  15. 考勤记录查询接口 ###
+    - URL：http://120.76.43.225:8081/bizServer/service/user/checkin/list
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>page</td><td> 页码</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>pageSize</td><td> 每页显示数</td><td> Y </td><td> 允许空,默认10条</td>
+</tr>
+<tr><td>imei</td><td> 终端号</td><td> N </td><td> 当前查询的终端号</td>
+</tr>
+</tbody>
+</table>
+
+### - 参数格式
+    page=1&pageSize=10&imei=869876543210010
+    
+### - 请求响应参数及格式
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td> 响应码,见Code说明</td>
+</tr>
+<tr>
+<td>list</td><td> 消息列表集合，见**考勤对象**说明</td>
+</tr>
+</tbody>
+</table>
+
+    {
+	    "code": "200", 
+	    "list": [
+	        {
+	            "id": "1002", 
+	            "imei": "869876543210010", 
+	            "time": "2017-01-01 12:00:00", 
+	            "type": "0"
+	        }, 
+	        {
+	            "id": "1005", 
+	            "imei": "869876543210010", 
+	            "time": "2001-01-02 11:31:11", 
+	            "type": "1"
+	        }
+	        
+	    ]
+	}
+
+
+    
+#### - 考勤对象说明
+
+<table>
+<thead>
+<th>属性 </th><th> 属性名称</th>
+</thead>
+<tbody>
+<tr>
+<td>id</td><td>记录ID</td></tr>
+<tr>
+<td>imei</td><td> 终端编号</td></tr>
+<tr>
+<td>type</td><td>考勤类型：0=进校,1= 出校,3= 危险区域</td></tr>
+<tr>
+<td>time</td><td>考勤时间</td></tr>
+</tbody>
+</table>
