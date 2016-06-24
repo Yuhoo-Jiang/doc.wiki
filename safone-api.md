@@ -1,6 +1,7 @@
 ## 文档说明
-    - 版本：2.0
+    - 版本：2.1
     - 更新说明：
+        - 20160624-版本2.1:增加标记所有消息为已读接口-按终端（NO.16)，终端未读消息总数接口（NO.17)； 消息状态标记接口（NO.11)支持批量
         - 20160623-版本2.0:增加个人信息获取接口（NO.14)，考勤日志列表接口（NO.15)
         - 20160622-版本1.9:增加获取支付基本信息接口（适用于订单创建前)（NO.13)
         - 20160619-版本1.8:增加消息列表接口（NO.10)，消息状态标记接口（NO.11)，消息删除接口(NO.12)
@@ -605,7 +606,7 @@ powerOff: 设备关机提醒</br>
 </tbody>
 </table>
 
-##  11. 消息标记为已读接口 ###
+##  11. 消息标记为已读接口(支持批量) ###
     - URL：http://120.76.43.225:8081/bizServer/service/userMessage/read
     
     - 请求类型：GET
@@ -620,14 +621,14 @@ powerOff: 设备关机提醒</br>
 </thead>
 <tbody>
 <tr>
-<td>id</td><td>消息ID</td><td> N </td><td></td>
+<td>id</td><td>消息ID</td><td> N </td><td>批量操作时，各ID间使用逗号分隔；如：1001;1002;1003</td>
 </tr>
 
 </tbody>
 </table>
 
 ### - URL样例
-    http://120.76.43.225:8081/bizServer/service/userMessage/read?id=1001
+    http://120.76.43.225:8081/bizServer/service/userMessage/read?id=1001;1002;1003
     
 ### - 请求响应参数及格式
 <table>
@@ -904,3 +905,77 @@ powerOff: 设备关机提醒</br>
 <td>time</td><td>考勤时间</td></tr>
 </tbody>
 </table>
+
+
+
+##  16. 标记所有消息为已读（按终端) ###
+    - URL：http://120.76.43.225:8081/bizServer/service/userMessage/readAll
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>imei</td><td>终端编号</td><td> N </td><td></td>
+</tr>
+
+</tbody>
+</table>
+
+### - URL样例
+    http://120.76.43.225:8081/bizServer/service/userMessage/readAll?imei=135265354876
+    
+### - 请求响应参数及格式
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td> 响应码,见Code说明</td>
+</tr>
+<tr>
+<td>message</td><td>响应描述</td>
+</tr>
+</tbody>
+</table>
+
+
+##  17. 获取终端未阅读消息总数 ###
+    - URL：http://120.76.43.225:8081/bizServer/service/userMessage/unReadCount
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>imei</td><td>终端编号</td><td> - </td><td></td>
+</tr>
+
+</tbody>
+</table>
+
+### - URL样例
+    http://120.76.43.225:8081/bizServer/service/userMessage/unReadCount?imei=135265354876
+  
+  
+### - 请求响应数据格式
+	{"code":"200","count":8,"message":""}
+
+
+
+    
