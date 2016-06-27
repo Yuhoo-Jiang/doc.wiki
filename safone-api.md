@@ -1,6 +1,7 @@
 ## 文档说明
-    - 版本：2.2
+    - 版本：2.3
     - 更新说明：
+        - 20160627-版本2.3:获取支付基本信息接口去掉折扣、单价信息，返回产品信息（NO.13),订单创建接口（NO.1)去掉quantity参数，增加productId参数
         - 20160626-版本2.2:获取支付基本信息接口增加各产品折扣信息（NO.13)
         - 20160624-版本2.1:增加标记所有消息为已读接口-按终端（NO.16)，终端未读消息总数接口（NO.17)； 消息状态标记接口（NO.11)支持批量
         - 20160623-版本2.0:增加个人信息获取接口（NO.14)，考勤日志列表接口（NO.15)
@@ -57,10 +58,10 @@
 <td>imei</td><td> 终端号</td><td> N </td><td> 当前需充值的终端号</td>
 </tr>
 <tr>
-<td>quantity</td><td> 数量</td><td> N </td><td> 购买数量</td>
+<td>productId</td><td>产品ID</td><td> N </td><td></td>
 </tr>
 <tr>
-<td>clientId</td><td> 手机终端ID</td><td> Y </td><td> 手机UUID></td>
+<td>clientId</td><td>手机终端ID</td><td> Y </td><td> 手机UUID></td>
 </tr>
 </table>
 ### - 参数格式
@@ -231,7 +232,7 @@
 </thead>
 <tbody>
 <tr>
-<td>tradeNo</td><td>支付平台订单号</td><td> N </td><td>第三方支付系统订单号</td>
+<td>tradeNo</td><td>支付平台订单号</td><td> Y </td><td>第三方支付系统订单号</td>
 </tr>
 <tr>
 <td>sysTradeNo</td><td>商户订单号</td><td> N </td><td>内部订单号 </td>
@@ -710,7 +711,7 @@ powerOff: 设备关机提醒</br>
     
     - 请求类型：GET
     
-    - 其他说明：在订单创建前获取单价等
+    - 其他说明：在订单创建前获取
     
 
 ### - 请求参数
@@ -733,24 +734,23 @@ powerOff: 设备关机提醒</br>
 ### - 请求响应数据格式
 	{
 	    "code": "200", 
-	    "discounts": {
-	        "product5": {
-	            "discount": 1
+	    "products": [
+	        {
+	            "productPrice": "0.01", 
+	            "productName": "1年", 
+	            "productId": "ONE-YEAR"
 	        }, 
-	        "product2": {
-	            "discount": 1
+	        {
+	            "productPrice": "0.01", 
+	            "productName": "3年", 
+	            "productId": "THREE-YEAR"
 	        }, 
-	        "product1": {
-	            "discount": 1
-	        }, 
-	        "product4": {
-	            "discount": 1
-	        }, 
-	        "product3": {
-	            "discount": 1
+	        {
+	            "productPrice": "0.01", 
+	            "productName": "5年", 
+	            "productId": "FIVE-YEAR"
 	        }
-	    }, 
-	    "price": "0.01"
+	    ]
 	}
 ### - 请求响应参数说明
 <table>
