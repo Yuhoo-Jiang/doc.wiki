@@ -1,6 +1,7 @@
 ## 文档说明
-    - 版本：2.1
+    - 版本：2.2
     - 更新说明：
+        - 20160625-版本2.2:获取支付基本信息接口增加各产品折扣信息（NO.13)
         - 20160624-版本2.1:增加标记所有消息为已读接口-按终端（NO.16)，终端未读消息总数接口（NO.17)； 消息状态标记接口（NO.11)支持批量
         - 20160623-版本2.0:增加个人信息获取接口（NO.14)，考勤日志列表接口（NO.15)
         - 20160622-版本1.9:增加获取支付基本信息接口（适用于订单创建前)（NO.13)
@@ -731,11 +732,55 @@ powerOff: 设备关机提醒</br>
   
 ### - 请求响应数据格式
 	{
-		"code":"200"
-		,"price":"50.00"
-		,"message":""
+	    "code": "200", 
+	    "discounts": {
+	        "product5": {
+	            "discount": 1
+	        }, 
+	        "product2": {
+	            "discount": 1
+	        }, 
+	        "product1": {
+	            "discount": 1
+	        }, 
+	        "product4": {
+	            "discount": 1
+	        }, 
+	        "product3": {
+	            "discount": 1
+	        }
+	    }, 
+	    "price": "0.01"
 	}
+### - 请求响应参数说明
+<table>
+<thead>
+<th>参数 </th><th>参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td>响应码</td>
+</tr>
+<tr>
+<td>discounts</td><td>各产品折扣信息</td>
+</tr>
+</tbody>
+</table>
 
+ - 折扣信息说明
+<table>
+<thead>
+<th>参数 </th><th>参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>product</td><td>套餐分类：product1表示1年套餐，2、3、4分别表示2年、3年、4年套餐</td>
+</tr>
+<tr>
+<td>discount</td><td>折扣，默认为1（表示不打折)</td>
+</tr>
+</tbody>
+</table>
 
 ##  14. 获取个人信息接口
     - URL：http://120.76.43.225:8081/bizServer/service/user/profile/get
@@ -780,7 +825,7 @@ powerOff: 设备关机提醒</br>
 	    "message": ""
 	}
 
-### - 请求响应参数及格式
+### - 响应参数说明
 <table>
 <thead>
 <th>参数 </th><th> 参数名称</th>
