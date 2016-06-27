@@ -762,6 +762,9 @@ powerOff: 设备关机提醒</br>
 <td>code</td><td>响应码</td>
 </tr>
 <tr>
+<td>price</td><td>单价：元/年</td>
+</tr>
+<tr>
 <td>discounts</td><td>各产品折扣信息</td>
 </tr>
 </tbody>
