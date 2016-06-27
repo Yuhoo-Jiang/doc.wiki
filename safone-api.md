@@ -94,7 +94,8 @@
 	    "partnerId": "1345790901",
 	    "prepayId": "wx2016052014582599f51b95b60793380901",
 	    "sign": "DDB8DF5CFF700B57F3BD42BA7F3D511E",
-	    "timestamp": "1463727478"
+	    "timestamp": "1463727478",
+		"sysTradeNo": "2016052010062258388",
 		"message":""
 	}
 
@@ -232,9 +233,6 @@
 </thead>
 <tbody>
 <tr>
-<td>tradeNo</td><td>支付平台订单号</td><td> Y </td><td>第三方支付系统订单号</td>
-</tr>
-<tr>
 <td>sysTradeNo</td><td>商户订单号</td><td> N </td><td>内部订单号 </td>
 </tr>
 </tbody>
@@ -242,7 +240,7 @@
 
 ### - 请求参数及格式
 
-	http://ip/service/payment/order/queryPayState?tradeNo=123456789&sysTradeNo=2016052014575836595
+	http://ip/service/payment/order/queryPayState?sysTradeNo=2016052014575836595
 
 ### - 请求响应参数及格式
 <table>
