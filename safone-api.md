@@ -1,6 +1,7 @@
 ## 文档说明
-    - 版本：2.5
+    - 版本：2.6
     - 更新说明：
+        - 20160630-版本2.6:增加查询服务时间接口（NO.19)
         - 20160627-版本2.5:增加（按终端编号) 清除所有消息（NO.18)
         - 20160627-版本2.4:订单创建接口（NO.1)中微信增加返回sysTradeNo参数；支付结果查询接口（NO.5）去掉tradeNo参数；
         - 20160627-版本2.3:获取支付基本信息接口去掉折扣、单价信息，返回产品信息（NO.13),订单创建接口（NO.1)去掉quantity参数，增加productId参数
@@ -1053,4 +1054,31 @@ powerOff: 设备关机提醒</br>
 	{"code":"200","message":""}
 
 
+
+##  19. 获取服务时间接口 ###
+    - URL：http://120.76.43.225:8081/bizServer/service//user/profile/getServTime
     
+    - 请求类型：GET
+    
+    - 其他说明：
+    
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>imei</td><td>终端编号</td><td> - </td><td></td>
+</tr>
+
+</tbody>
+</table>
+
+### - URL样例
+    http://120.76.43.225:8081/bizServer/service/user/profile/getServTime?imei=863879020003979
+  
+  
+### - 请求响应数据格式
+	{"code":"200","serviceTime":"2024-12-12","message":""} 
