@@ -1,6 +1,7 @@
 ## 文档说明
-    - 版本：2.6
+    - 版本：2.7
     - 更新说明：
+        - 201600703-版本2.7:消息推送接口（NO.6)sos类型消息增加address参数；查询消息列表接口（NO.10)增加status参数（用于按读状态过滤数据)
         - 20160630-版本2.6:增加查询服务时间接口（NO.19)
         - 20160627-版本2.5:增加（按终端编号) 清除所有消息（NO.18)
         - 20160627-版本2.4:订单创建接口（NO.1)中微信增加返回sysTradeNo参数；支付结果查询接口（NO.5）去掉tradeNo参数；
@@ -314,7 +315,7 @@ powerOff: 设备关机提醒</br>
 <tbody>
 
 <tr>
-<td>address</td><td> 安全区域名</td><td> N </td><td> 仅leaveArea或comeArea通知类型时需要，如：重庆</td></tr>
+<td>address</td><td> 安全区域名</td><td> N </td><td> 仅leaveArea、comeArea或SOS通知类型时需要，如：重庆</td></tr>
 <tr>
 <td>time</td><td>指定的时间</td><td> N </td><td>仅atSchool通知类型时需要，如：08:20</td>
 </tr>
@@ -548,9 +549,11 @@ powerOff: 设备关机提醒</br>
 <td>page</td><td> 页码</td><td> N </td><td></td>
 </tr>
 <tr>
-<td>pageSize</td><td> 每页显示数</td><td> Y </td><td> 允许空,默认10条</td>
+<td>pageSize</td><td> 每页显示数</td><td> Y </td><td> 允许空,默认10条;如果想取所有数据可传入999999</td>
 </tr>
 <tr><td>imei</td><td> 终端号</td><td> N </td><td> 当前查询的终端号</td>
+</tr>
+<tr><td>status</td><td>已读状态</td><td> N </td><td>用于按读状态过滤列表；未读：空或0，已读：1</td>
 </tr>
 </tbody>
 </table>
