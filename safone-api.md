@@ -1,6 +1,7 @@
 ## 文档说明
-    - 版本：2.7
+    - 版本：2.8
     - 更新说明：
+        - 201600711-版本2.8:新增安卓版本检测接口（NO.20)
         - 201600703-版本2.7:消息推送接口（NO.6)sos类型消息增加address参数；查询消息列表接口（NO.10)增加status参数（用于按读状态过滤数据)
         - 20160630-版本2.6:增加查询服务时间接口（NO.19)
         - 20160627-版本2.5:增加（按终端编号) 清除所有消息（NO.18)
@@ -1085,3 +1086,32 @@ powerOff: 设备关机提醒</br>
   
 ### - 请求响应数据格式
 	{"code":"200","serviceTime":"2024-12-12","message":""} 
+
+
+##  20. 安卓版本检测接口 ###
+    - URL：http://120.76.43.225:8081/bizServer/service/common/checkVersion
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>-</td><td>-</td><td> - </td><td></td>
+</tr>
+
+</tbody>
+</table>
+
+### - URL样例
+    http://120.76.43.225:8081/bizServer/service/common/checkVersion
+  
+  
+### - 请求响应数据格式
+	{"code":"200","downloadUrl":"http://www.safphone.com:8081/download/version_4.apk ","version":"4"}
