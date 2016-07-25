@@ -1,6 +1,7 @@
 ## 文档说明
-    - 版本：2.9
+    - 版本：3.0
     - 更新说明：
+        - 201600725-版本3.0:增加订单删除接口（NO.21)、继续支付接口（NO.22)
         - 201600715-版本2.9:客户端注册接口增加clientType参数（NO.9)
         - 201600711-版本2.8:新增安卓版本检测接口（NO.20)
         - 201600703-版本2.7:消息推送接口（NO.6)sos类型消息增加address参数；查询消息列表接口（NO.10)增加status参数（用于按读状态过滤数据)
@@ -1118,3 +1119,69 @@ powerOff: 设备关机提醒</br>
   
 ### - 请求响应数据格式
 	{"code":"200","downloadUrl":"http://www.safphone.com:8081/download/version_4.apk ","version":"4"}
+
+
+##  21. 订单删除接口 ###
+    - URL：http://120.76.43.225:8081/bizServer/service/payment/order/deleteOrder
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>sysTradeNo</td><td>内部订单编号</td><td>N</td><td></td>
+</tr>
+
+</tbody>
+</table>
+
+### - URL样例
+    http://120.76.43.225:8081/bizServer/service/payment/order/deleteOrder?sysTradeNo=1234567899877664
+  
+  
+### - 请求响应数据格式
+	{"code":"200","message":"具体原因"}
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+
+##  22. 继续支付接口 ###
+    - URL：http://120.76.43.225:8081/bizServer/service/payment/order/repay
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>sysTradeNo</td><td>内部订单编号</td><td>N</td><td></td>
+</tr>
+
+</tbody>
+</table>
+
+### - URL样例
+    http://120.76.43.225:8081/bizServer/service/payment/order/repay?sysTradeNo=1234567899877664
+  
+  
+### - 请求响应数据格式
+	请参考接口【1】的响应格式
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
