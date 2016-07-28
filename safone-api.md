@@ -1,6 +1,7 @@
 ## 文档说明
-    - 版本：3.0
+    - 版本：3.1
     - 更新说明：
+        - 201600725-版本3.1:订单创建接口增加thirdPayType(第三方支付平台类型属性）（NO.1）
         - 201600725-版本3.0:增加订单删除接口（NO.21)、继续支付接口（NO.22)
         - 201600715-版本2.9:客户端注册接口增加clientType参数（NO.9)
         - 201600711-版本2.8:新增安卓版本检测接口（NO.20)
@@ -60,7 +61,7 @@
 </thead>
 <tbody>
 <tr>
-<td>thirdPayType</td><td> 支付渠道</td><td> N </td><td> 第三方支付渠道，1:支付宝，2：微信，3：银联</td></tr>
+<td>thirdPayType</td><td> 支付渠道</td><td> N </td><td> 第三方支付渠道，1:支付宝，2：微信</td></tr>
 <tr>
 <td>imei</td><td> 终端号</td><td> N </td><td> 当前需充值的终端号</td>
 </tr>
@@ -88,7 +89,8 @@
 	    "price": "5.00",
 	    "quantity": 1,
 	    "sysTradeNo": "2016052010062258388",
-	    "totalAmount": "5.00"
+	    "totalAmount": "5.00",
+		"thirdPayType":1//第三方支付渠道，1:支付宝，2：微信
 	}
 
 ### 微信 
@@ -103,7 +105,8 @@
 	    "sign": "DDB8DF5CFF700B57F3BD42BA7F3D511E",
 	    "timestamp": "1463727478",
 		"sysTradeNo": "2016052010062258388",
-		"message":""
+		"message":"",
+		"thirdPayType":2//第三方支付渠道，1:支付宝，2：微信
 	}
 
 ### - 错误描述
