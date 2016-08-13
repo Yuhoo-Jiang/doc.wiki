@@ -6,9 +6,9 @@
 ## 目录
 
 
-- <a href="#a8" class="footnote-backref">注册接口 </a>
-- <a href="#a9" class="footnote-backref">发送手机短信验证码 </a>
-- <a href="#a11" class="footnote-backref">登录接口 </a>
+- [注册接口](#a8) 
+- [发送手机短信验证码](#a9)
+- [登录接口](#a11)
 - [获取班级列表](#a1) 
 - <a href="#a2" class="footnote-backref">加入班级接口???? </a>
 - <a href="#a3" class="footnote-backref">查询成绩接口 </a>
@@ -47,7 +47,9 @@
 
 ##  接口定义  ##
 
-###  》》获取班级列表 <a name="a1">ddd</a>
+<a name="a1">ddd</a>
+
+###  》》获取班级列表 
  
     - URL：http://www.safphone.com:8081/bizServer/service/v2/school/classes
     
@@ -99,7 +101,9 @@
 	
 	请参考【统一描述：响应Code说明】
 
-##  》》加入班级接口 <sup name="a2"></sup>
+<sup name="a2"></sup>
+
+##  》》加入班级接口 
  
     - URL：http://www.safphone.com:8081/bizServer/service/v2/school/classes/join
     
@@ -143,7 +147,9 @@
 	
 	请参考【统一描述：响应Code说明】
 
-##  》》查询成绩接口 <sup name="a3"></sup>
+<sup name="a3"></sup>
+
+##  》》查询成绩接口
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/student/queryScore
     
@@ -225,8 +231,9 @@
 	
 	请参考【统一描述：响应Code说明】
 
+ <sup name="a4"></sup>
 
-##  》》查询考评接口 <sup name="a4"></sup
+##  》》查询考评接口
     - URL：http://www.safphone.com:8081/bizServer/service/v2/student/queryExamComment
     
     - 请求类型：GET
@@ -313,7 +320,9 @@
 	
 	请参考【统一描述：响应Code说明】
 
-##  》》查询考评详细接口 <sup name="a5"></sup>
+ <sup name="a5"></sup>
+
+##  》》查询考评详细接口
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/student/queryExamCommentDetail
     
@@ -400,8 +409,9 @@
 	
 	请参考【统一描述：响应Code说明】
 
+<sup name="a6"></sup>
 
-##  》》查询通知接口 <sup name="a6"></sup>
+##  》》查询通知接口 
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/notice/list
     
@@ -493,8 +503,9 @@
 	
 	请参考【统一描述：响应Code说明】
 
+ <sup name="a7"></sup>
 
-##  》》查询作业接口 <sup name="a7"></sup>
+##  》》查询作业接口
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/homework/list
     
@@ -544,8 +555,9 @@
 	
 	请参考【统一描述：响应Code说明】
 
+<sup name="a8"></sup>
 
-##  》》注册接口 <sup name="a8"></sup>
+##  》》注册接口 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/register
     
     - 请求类型：POST
@@ -604,7 +616,9 @@
 	
 	请参考【统一描述：响应Code说明】
 
-##  》》发送手机短信验证码 <sup name="a9"></sup>
+<sup name="a9"></sup>
+
+##  》》发送手机短信验证码 
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/sms/sendCode
     
@@ -644,8 +658,9 @@
 	
 	请参考【统一描述：响应Code说明】
 
+<sup name="a10"></sup>
 
-##  》》密码找回接口 <sup name="a10"></sup>
+##  》》密码找回接口 
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/renewPassword
     
@@ -690,8 +705,8 @@
 	
 	请参考【统一描述：响应Code说明】
 
-
-##  》》登录 <sup name="a11"></sup>
+<sup name="a11"></sup>
+##  》》登录 
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/login
     - 
@@ -762,7 +777,9 @@
 	
 	请参考【统一描述：响应Code说明】
 
-##  》》绑定学生机 <sup name="a12"></sup>
+<sup name="a12"></sup>
+
+##  》》绑定学生机 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/bindChild
     
     - 请求类型：POST
