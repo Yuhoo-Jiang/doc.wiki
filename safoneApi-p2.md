@@ -1,0 +1,800 @@
+## 文档说明
+    - 版本：3.1
+    - 更新说明：
+        - 201600725-版本3.1:订单创建接口增加thirdPayType(第三方支付平台类型属性）（NO.1）
+
+## 目录
+
+
+- <a href="#a8" class="footnote-backref">注册接口 </a>
+- <a href="#a9" class="footnote-backref">发送手机短信验证码 </a>
+- <a href="#a11" class="footnote-backref">登录接口 </a>
+- <a href="#a1" class="footnote-backref">获取班级列表</a>
+- <a href="#a2" class="footnote-backref">加入班级接口???? </a>
+- <a href="#a3" class="footnote-backref">查询成绩接口 </a>
+- <a href="#a4" class="footnote-backref">查询考评接口？ </a>
+- <a href="#a5" class="footnote-backref">查询考评详细接口 </a>
+- <a href="#a6" class="footnote-backref">查询通知接口 </a>
+- <a href="#a7" class="footnote-backref">查询作业接口 </a>
+- <a href="#a10" class="footnote-backref">密码找回接口 </a>
+- <a href="#a12" class="footnote-backref">绑定学生机接口 </a>
+       
+##  统一定义说明
+       
+### - 请求header参数
+
+	- accessToken：除登陆接口（使用token登录除外)、注册接口、短信发送接口外，其他接口调用时需将accessToken置于请header中，后面不再特殊说明。 
+ 	- phone：当前家长手机号
+ 	
+
+#### - 响应Code说明
+<table>
+<thead>
+<th>响应码 </th><th> 描述</th>
+<thead>
+<tbody>
+<tr>
+<td>200 </td><td> 请求成功</td>
+</tr>
+<tr>
+<td>500 </td><td> 服务器内部错误,错误原因见请获取message属性</td>
+</tr>
+<tr>
+<td>501 </td><td> accessToken验证失败（含过期），此时需重新登陆以获取最新的token</td>
+</tr>
+</tbody>
+</table>
+
+##  接口定义  ##
+
+###  》》获取班级列表 <sup id="#a1"></sup>
+ 
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/school/classes
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    
+### - 参数格式
+    schoolId=6
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>schoolId</td><td>学校对应的ID</td>
+</tr>
+</tbody>
+</table>
+
+### - URL样例
+    http://www.safphone.com:8081/bizServer/service/v2/school/classes?schoolId=6
+
+### - 请求响应数据格式
+	{
+	    "code": "200",
+	    "list": [
+	        {
+	            "classId": "1",
+	            "className": "班级名称"
+	        }
+	    ]
+	}
+#### - 班级对象说明
+
+<table>
+<thead>
+<th>属性 </th><th> 属性名称</th>
+</thead>
+<tbody>
+<tr>
+<td>classId</td><td>班级ID</td></tr>
+<tr>
+<td>className</td><td>班级名称</td></tr>
+</tbody>
+</table>
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+##  》》加入班级接口 <sup id="#a2"></sup>
+ 
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/school/classes/join
+    
+    - 请求类型：POST
+    - Content-Type:application/json;charset=utf-8
+    - 其他说明：
+    
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>classId</td><td>班级ID</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>studentId</td><td>学生ID</td><td> N </td><td>学生对应的终端的ID</td>
+</tr>
+</tbody>
+</table>
+
+### - URL样例
+    http://www.safphone.com:8081/bizServer/service/v2/school/classes/join
+
+### - 参数格式
+	  {
+	    ,"classId":"100",
+	    ,"studentId":"1234"
+	  }
+
+### - 请求响应数据格式
+	{
+	    "code":"200"
+	    ,"message":""
+	}
+
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+##  》》查询成绩接口 <sup id="#a3"></sup>
+
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/student/queryScore
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th>参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>studentId</td><td>学生ID</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>examinId</td><td>考试ID</td><td> Y </td><td>某一类考试对应的ID</td>
+</tr>
+</tbody>
+</table>
+
+### - 参数格式
+    studentId=2234&examinId=1
+
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td> 响应码,见Code说明</td>
+</tr>
+<tr>
+<td>list</td><td> 成绩列表集合，见**成绩对象**说明</td>
+</tr>
+</tbody>
+</table>
+
+### - 请求响应数据格式
+	{
+	    "code": "200",
+	    "list": [
+	        {
+	            "studentIdName": "李雷",
+	            "examinName": "数学期中考试",
+	            "examinStartTime": "2016-05-18 09:00:00",
+	            "score": "96.5"
+	        },
+	        {
+	           "studentIdName": "李雷",
+	           "examinName": "语文期中考试",
+	            "examinStartTime": "2016-05-18 09:00:00",
+	            "score": "96.5"
+	        }
+	    ]
+	}
+
+#### - 成绩对象说明
+
+<table>
+<thead>
+<th>属性 </th><th> 属性名称</th>
+</thead>
+<tbody>
+<tr>
+<td>studentIdName</td><td>学生名称</td></tr>
+<tr>
+<td>examinName</td><td>考试名称</td></tr>
+<tr>
+<td>examinStartTime</td><td>考试时间</td></tr>
+<tr>
+<td>score</td><td>成绩</td></tr>
+</tbody>
+</table>
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+
+##  》》查询考评接口 <sup id="#a4"></sup
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/student/queryExamComment
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许空</th><th>参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>studentId</td><td>学生ID</td><td> N </td><td></td>
+</tr>
+</tbody>
+</table>
+### - 参数格式
+    studentId=48753
+
+### - URL样例
+    http://www.safphone.com:8081/bizServer/service/v2/student/queryExamComment?studentId=48753
+
+### - 请求响应数据格式
+	{
+	    "code": "200",
+	    "list": [
+	        {
+	            "studentIdName": "李雷",
+				"examinName":"期中考试",
+	            "teacherName": "袁腾飞",
+				"score":"70",
+	            "comment": "学历努力，上课不睡觉",
+	            "commentTime": "2016-05-18 09:00:00" //考评时间
+	        },
+	        {
+	            "studentIdName": "李雷",
+				"examinName":"期中考试",
+	            "teacherName": "易中天",
+				"score":"90",
+	            "comment": "学历努力，上课不睡觉，爱体育锻炼",
+	            "commentTime": "2016-05-18 09:00:00" //考评时间
+	        }
+	    ]
+	}
+
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td> 响应码,见Code说明</td>
+</tr>
+<tr>
+<td>list</td><td> 成绩列表集合，见**考评对象**说明</td>
+</tr>
+</tbody>
+</table>
+
+#### - 考评对象说明
+
+<table>
+<thead>
+<th>属性 </th><th> 属性名称</th>
+</thead>
+<tbody>
+<tr>
+<td>studentIdName</td><td>学生名称</td></tr>
+<tr>
+<td>examinName</td><td>考试名称</td></tr>
+<tr>
+<td>teacherName</td><td>教师名称</td></tr>
+<tr>
+<td>score</td><td>评分</td></tr>
+<tr>
+<td>comment</td><td>教师评语</td></tr>
+<tr>
+<td>commentTime</td><td>评价时间</td></tr>
+</tbody>
+</table>
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+##  》》查询考评详细接口 <sup id="#a5"></sup>
+
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/student/queryExamCommentDetail
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许空</th><th>参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>imei</td><td>学生ID（终端编号)</td><td> N </td><td>学生对应的终端编号</td>
+</tr>
+<tr>
+<td>examinId</td><td>考试ID</td><td> Y </td><td>某一类考试对应的ID</td>
+</tr>
+</tbody>
+</table>
+### - 参数格式
+    studentName=李雷&&page=1&pageSize=10&imei=135265354875
+
+### - URL样例
+    http://www.safphone.com:8081/bizServer/service/v2/student/queryExamCommentDetail?imei=135265354875&examinId=1
+
+### - 请求响应数据格式
+	{
+	    "code": "200",
+	    "list": [
+	        {
+	            "studentIdName": "李雷",
+				"examinName":"期中考试",
+	            "teacherName": "袁腾飞",
+	            "comment": "学历努力，上课不睡觉",
+	            "commentTime": "2016-05-18 09:00:00" //考评时间
+	        },
+	        {
+	            "studentIdName": "李雷",
+				"examinName":"期中考试",
+	            "teacherName": "易中天",
+	            "comment": "学历努力，上课不睡觉，爱体育锻炼",
+	            "commentTime": "2016-05-18 09:00:00" //考评时间
+	        }
+	    ]
+	}
+
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td> 响应码,见Code说明</td>
+</tr>
+<tr>
+<td>list</td><td> 成绩列表集合，见**考评对象**说明</td>
+</tr>
+</tbody>
+</table>
+
+#### - 考评对象说明
+
+<table>
+<thead>
+<th>属性 </th><th> 属性名称</th>
+</thead>
+<tbody>
+<tr>
+<td>studentIdName</td><td>学生名称</td></tr>
+<tr>
+<td>examinName</td><td>考试名称</td></tr>
+<tr>
+<td>teacherName</td><td>教师名称</td></tr>
+<tr>
+<td>comment</td><td>教师评语</td></tr>
+<tr>
+<td>commentTime</td><td>评价时间</td></tr>
+</tbody>
+</table>
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+
+##  》》查询通知接口 <sup id="#a6"></sup>
+
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/notice/list
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    - 
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许空</th><th>参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>studentId</td><td>学生ID</td><td> N </td><td></td>
+</tr>
+</tbody>
+</table> 
+   
+### - 参数格式
+    page=1&pageSize=10&studentId=4875
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td> 响应码,见Code说明</td>
+</tr>
+<tr>
+<td>list</td><td> 消息列表集合，见**通知对象**说明</td>
+</tr>
+</tbody>
+</table>
+
+### - URL样例
+    http://www.safphone.com:8081/bizServer/service/search/notice?page=1&pageSize=10&imei=135265354875
+
+### - 请求响应数据格式
+	{
+	    "code": "200",
+	    "list": [
+	        {
+	            "noticeId": "100",
+	            "title": "下周放假",
+	            "content": "下周停电了，放假了",
+				"teacherName": "周老师",
+	            "link": "http://www.safphone.com:8081/download/test.zip",
+	            "noticeTime": "2016-07-26 09:00:00",
+	            "read": 0 
+	        },
+	        {
+	            "noticeId": "101",
+	            "title": "家长会",
+	            "content": "下下周家长会",
+	            "teacherName": "周老师",
+				"link": "http://www.safphone.com:8081/download/test.docx",
+	            "noticeTime": "2016-07-21 09:00:00",
+	            "read": 1 
+	        }
+	    ]
+	}
+
+#### - 通知对象说明
+
+<table>
+<thead>
+<th>属性 </th><th> 属性名称</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>noticeId</td><td>通知ID</td><td></td></tr>
+<tr>
+<td>title</td><td>通知标题</td></tr>
+<tr>
+<td>content</td><td>通知内容</td><td></td></tr>
+<tr>
+<td>link</td><td>连接地址</td><td></td></tr>
+<tr>
+<td>teacherName</td><td>教师名称</td><td></td></tr>
+<tr>
+<td>noticeTime</td><td>发布时间</td><td></td></tr>
+<tr>
+<td>read</td><td>是否已读</td><td>1：已读，0：未读</td></tr>
+</tbody>
+</table>
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+
+##  》》查询作业接口 <sup id="#a7"></sup>
+
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/homework/list
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    
+### - 参数格式
+    studentId=8&page=1&pageSize=10
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td> 响应码,见Code说明</td>
+</tr>
+<tr>
+<td>list</td><td> 消息列表集合，见**消息对象**说明</td>
+</tr>
+</tbody>
+</table>
+
+### - URL样例
+    http://www.safphone.com:8081/bizServer/service/v2/homework/list?studentId=8&page=1&pageSize=10
+
+### - 请求响应数据格式
+	{
+	    "code": "200",
+	    "list": [
+	        {
+	            "homeworkId": "100",
+	            "title": "周一数学作业",
+	            "detailUrl": "http://www.safphone.com:8081/homework/100", //一张html页面，用webView显示
+	            "createTime": "2016-07-26 09:00:00",  //发布作业时间
+	        },
+	        {
+	            "homeworkId": "102",
+	            "title": "周二数学作业",
+	            "detailUrl": "http://www.safphone.com:8081/homework/102",
+	            "createTime": "2016-07-22 09:00:00",  //发布作业时间
+	        }
+	    ]
+	}
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+
+##  》》注册接口 <sup id="#a8"></sup>
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/register
+    
+    - 请求类型：POST
+    - Content-Type:application/json;charset=utf-8
+    - 其他说明：
+    
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>phone</td><td>手机号</td><td> N </td><td></td>
+</tr>
+<tr>
+  <td>password</td><td>密码</td><td> N </td><td>-</td>
+</tr>
+<tr>
+  <td>verifyCode</td><td>短信验证码</td><td> N </td><td>通过手机短信验证码接口获取</td>
+</tr>
+</tbody>
+</table>
+
+### - 参数格式
+  {
+      "phone", "18899881188",
+      "password":"123456",
+      "verifyCode": "8866"
+  }
+
+
+### - 请求响应数据格式
+  {
+    "code":"200"
+	"accessToken":"ABCDERGDSWF213214",
+    ,"message":"注册成功"
+  }
+
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td>响应码</td><td> N </td><td></td>
+</tr>
+<tr>
+  <td>accessToken</td><td>请求访问Token</td><td> N </td><td></td>
+</tr>
+</tbody>
+</table>
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+##  》》发送手机短信验证码 <sup id="#a9"></sup>
+
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/sms/sendCode
+    
+    - 请求类型：POST
+    - Content-Type:application/json;charset=utf-8
+    - 其他说明：
+    
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>phone</td><td>手机号</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>type</td><td>发送类型</td><td> N </td><td>家长注册：1,找回密码：2 </td>
+</tr>
+</tbody>
+</table>
+
+### - 参数格式
+  {
+      "phone", "18899881188",
+      "type", "register"
+  }
+
+### - 请求响应数据格式
+  {
+    "code":"200"
+    ,"message":""
+  }
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+
+##  》》密码找回接口 <sup id="#10"></sup>
+
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/renewPassword
+    
+    - 请求类型：POST
+    - Content-Type:application/json;charset=utf-8
+    - 其他说明：
+    
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>phone</td><td>手机号</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>verifyCode</td><td>短信验证码</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>newPassword</td><td>新密码</td><td> N </td><td></td>
+</tr>
+
+</tbody>
+</table>
+
+### - 参数格式
+  {
+      "phone", "18899881188",
+      "verifyCode", "8899",
+      "newPassword":"888888"
+  }
+
+### - 请求响应数据格式
+  {
+    "code":"200"
+    ,"message":""
+  }
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+
+##  》》登录 <sup id="#11"></sup>
+
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/login
+    - 
+    - 请求类型：POST
+    - Content-Type:application/json;charset=utf-8
+    - 其他说明：
+    	1. 登陆成功后，客户端需缓存accessToken,
+    	2. 当客户端存在accessToken时，优先使用accessToken进行登陆（此时需将accessToken放于header中)
+    	3. 如果使用accessToken登录失败，再使用手机号和密码登陆
+
+### - 请求参数
+
+### - 使用accessToken登陆
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>loginType</td><td>登陆方式</td><td> N </td><td> 固定值：1</td>
+</tr>
+<tr>
+<td>accessToken</td><td>客户端缓存的accessToken</td><td> N </td><td>置于请求header中</td>
+</tr>
+</tbody>
+</table>
+
+### - 使用手机号和密码登陆
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>loginType</td><td>登陆方式</td><td> N </td><td> 固定值：0</td>
+</tr>
+<tr>
+<td>phone</td><td>手机号</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>password</td><td>密码</td><td> N </td><td></td>
+</tr>
+</tbody>
+</table>
+
+### - 参数格式
+	//使用token登陆
+	  {
+	      "loginType":"1",
+	  }
+
+	//使用手机号+密码登陆
+	  {
+	      "loginType":"0",
+		  "phone":"13888888888",
+		  "password":"123456",
+	  }
+
+### - 请求响应数据格式
+
+	  {
+	    "code":"200"
+	    ,"message":"重新获取token"
+	    ,"accessToken":"12312321312sdfsdfdsfds",//客户端每次登陆成功需缓存一下，有可能更新
+	  }
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+##  》》绑定学生机 <sup id="#a12"></sup>
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/bindChild
+    
+    - 请求类型：POST
+    - Content-Type:application/json;charset=utf-8
+    - 其他说明：
+    
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>phone</td><td>学生机号码</td><td> N </td><td>注：非家长手机号</td>
+</tr>
+</tbody>
+</table>
+
+
+### - 参数格式
+  {
+      "phone", "18899881188"
+  }
+
+### - 请求响应数据格式
+  {
+    "code":"200"
+    ,"message":""
+    ,"imei":"123123213213213"   //学生机的imei，可以保存起来
+  }
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
