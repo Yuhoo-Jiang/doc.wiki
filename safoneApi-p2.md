@@ -1,7 +1,7 @@
 ## 文档说明
-    - 版本：3.1
+    - 版本：1.0
     - 更新说明：
-        - 201600725-版本3.1:订单创建接口增加thirdPayType(第三方支付平台类型属性）（NO.1）
+        - 201600813-版本1.0: 初始版本
 
 ## 目录
 
@@ -47,7 +47,7 @@
 
 ##  接口定义  ##
 
-###  》》获取班级列表 <sup id="#a1"></sup>
+###  》》获取班级列表 <sup id="a1"></sup>
  
     - URL：http://www.safphone.com:8081/bizServer/service/v2/school/classes
     
@@ -99,7 +99,7 @@
 	
 	请参考【统一描述：响应Code说明】
 
-##  》》加入班级接口 <sup id="#a2"></sup>
+##  》》加入班级接口 <sup id="a2"></sup>
  
     - URL：http://www.safphone.com:8081/bizServer/service/v2/school/classes/join
     
@@ -143,7 +143,7 @@
 	
 	请参考【统一描述：响应Code说明】
 
-##  》》查询成绩接口 <sup id="#a3"></sup>
+##  》》查询成绩接口 <sup id="a3"></sup>
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/student/queryScore
     
@@ -226,7 +226,7 @@
 	请参考【统一描述：响应Code说明】
 
 
-##  》》查询考评接口 <sup id="#a4"></sup
+##  》》查询考评接口 <sup id="a4"></sup
     - URL：http://www.safphone.com:8081/bizServer/service/v2/student/queryExamComment
     
     - 请求类型：GET
@@ -313,7 +313,7 @@
 	
 	请参考【统一描述：响应Code说明】
 
-##  》》查询考评详细接口 <sup id="#a5"></sup>
+##  》》查询考评详细接口 <sup id="a5"></sup>
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/student/queryExamCommentDetail
     
@@ -401,7 +401,7 @@
 	请参考【统一描述：响应Code说明】
 
 
-##  》》查询通知接口 <sup id="#a6"></sup>
+##  》》查询通知接口 <sup id="a6"></sup>
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/notice/list
     
@@ -494,7 +494,7 @@
 	请参考【统一描述：响应Code说明】
 
 
-##  》》查询作业接口 <sup id="#a7"></sup>
+##  》》查询作业接口 <sup id="a7"></sup>
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/homework/list
     
@@ -545,7 +545,7 @@
 	请参考【统一描述：响应Code说明】
 
 
-##  》》注册接口 <sup id="#a8"></sup>
+##  》》注册接口 <sup id="a8"></sup>
     - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/register
     
     - 请求类型：POST
@@ -604,7 +604,7 @@
 	
 	请参考【统一描述：响应Code说明】
 
-##  》》发送手机短信验证码 <sup id="#a9"></sup>
+##  》》发送手机短信验证码 <sup id="a9"></sup>
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/sms/sendCode
     
@@ -645,7 +645,7 @@
 	请参考【统一描述：响应Code说明】
 
 
-##  》》密码找回接口 <sup id="#10"></sup>
+##  》》密码找回接口 <sup id="a10"></sup>
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/renewPassword
     
@@ -691,7 +691,7 @@
 	请参考【统一描述：响应Code说明】
 
 
-##  》》登录 <sup id="#11"></sup>
+##  》》登录 <sup id="a11"></sup>
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/login
     - 
@@ -762,7 +762,7 @@
 	
 	请参考【统一描述：响应Code说明】
 
-##  》》绑定学生机 <sup id="#a12"></sup>
+##  》》绑定学生机 <sup id="a12"></sup>
     - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/bindChild
     
     - 请求类型：POST
