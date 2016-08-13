@@ -9,7 +9,7 @@
 - <a href="#a8" class="footnote-backref">注册接口 </a>
 - <a href="#a9" class="footnote-backref">发送手机短信验证码 </a>
 - <a href="#a11" class="footnote-backref">登录接口 </a>
-- <a href="#a1" class="footnote-backref">获取班级列表</a>[获取班级列表](#a1) 
+- [获取班级列表](#a1) 
 - <a href="#a2" class="footnote-backref">加入班级接口???? </a>
 - <a href="#a3" class="footnote-backref">查询成绩接口 </a>
 - <a href="#a4" class="footnote-backref">查询考评接口？ </a>
@@ -46,8 +46,8 @@
 </table>
 
 ##  接口定义  ##
-<span name="a1">ddd</span>
-###  》》获取班级列表 
+
+###  》》获取班级列表 <a name="a1">ddd</a>
  
     - URL：http://www.safphone.com:8081/bizServer/service/v2/school/classes
     
