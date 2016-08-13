@@ -47,7 +47,7 @@
 
 ##  接口定义  ##
 
-###  》》获取班级列表 <sup id="a1"></sup>
+###  》》获取班级列表 <a id="a1"></a>
  
     - URL：http://www.safphone.com:8081/bizServer/service/v2/school/classes
     
