@@ -3,8 +3,10 @@
     - 更新说明：
         - 201600813-版本1.0: 初始版本
 
-## 目录
 
+<sup name="top"></sup>
+
+## 目录
 
 - [注册接口](#a8) 
 - [发送手机短信验证码](#a9)
@@ -49,7 +51,7 @@
 
 <a name="a1">ddd</a>
 
-###  》》获取班级列表 
+###  》》获取班级列表 [Top](#top) 
  
     - URL：http://www.safphone.com:8081/bizServer/service/v2/school/classes
     
@@ -103,7 +105,7 @@
 
 <sup name="a2"></sup>
 
-##  》》加入班级接口 
+##  》》加入班级接口 [Top](#top)
  
     - URL：http://www.safphone.com:8081/bizServer/service/v2/school/classes/join
     
@@ -149,7 +151,7 @@
 
 <sup name="a3"></sup>
 
-##  》》查询成绩接口
+##  》》查询成绩接口 [Top](#top)
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/student/queryScore
     
@@ -233,7 +235,7 @@
 
  <sup name="a4"></sup>
 
-##  》》查询考评接口
+##  》》查询考评接口 [Top](#top)
     - URL：http://www.safphone.com:8081/bizServer/service/v2/student/queryExamComment
     
     - 请求类型：GET
@@ -322,7 +324,7 @@
 
  <sup name="a5"></sup>
 
-##  》》查询考评详细接口
+##  》》查询考评详细接口 [Top](#top)
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/student/queryExamCommentDetail
     
@@ -411,7 +413,7 @@
 
 <sup name="a6"></sup>
 
-##  》》查询通知接口 
+##  》》查询通知接口  [Top](#top)
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/notice/list
     
@@ -505,7 +507,7 @@
 
  <sup name="a7"></sup>
 
-##  》》查询作业接口
+##  》》查询作业接口 [Top](#top)
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/homework/list
     
@@ -557,7 +559,7 @@
 
 <sup name="a8"></sup>
 
-##  》》注册接口 
+##  》》注册接口  [Top](#top)
     - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/register
     
     - 请求类型：POST
@@ -585,7 +587,7 @@
 
 ### - 参数格式
   {
-      "phone", "18899881188",
+      "phone": "18899881188",
       "password":"123456",
       "verifyCode": "8866"
   }
@@ -618,7 +620,7 @@
 
 <sup name="a9"></sup>
 
-##  》》发送手机短信验证码 
+##  》》发送手机短信验证码  [Top](#top)
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/sms/sendCode
     
@@ -643,16 +645,16 @@
 </table>
 
 ### - 参数格式
-  {
-      "phone", "18899881188",
-      "type", "register"
-  }
+	  {
+	      "phone": "18899881188",
+	      "type", 1
+	  }
 
 ### - 请求响应数据格式
-  {
-    "code":"200"
-    ,"message":""
-  }
+	  {
+	    "code":"200"
+	    ,"message":""
+	  }
 
 ### - 错误描述
 	
@@ -660,7 +662,7 @@
 
 <sup name="a10"></sup>
 
-##  》》密码找回接口 
+##  》》密码找回接口  [Top](#top)
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/renewPassword
     
@@ -689,24 +691,24 @@
 </table>
 
 ### - 参数格式
-  {
-      "phone", "18899881188",
-      "verifyCode", "8899",
-      "newPassword":"888888"
-  }
+	  {
+	      "phone": "18899881188",
+	      "verifyCode", "8899",
+	      "newPassword":"888888"
+	  }
 
 ### - 请求响应数据格式
-  {
-    "code":"200"
-    ,"message":""
-  }
+	  {
+	    "code":"200"
+	    ,"message":""
+	  }
 
 ### - 错误描述
 	
 	请参考【统一描述：响应Code说明】
 
 <sup name="a11"></sup>
-##  》》登录 
+##  》》登录 [Top](#top)
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/login
     - 
@@ -779,7 +781,7 @@
 
 <sup name="a12"></sup>
 
-##  》》绑定学生机 
+##  》》绑定学生机  [Top](#top)
     - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/bindChild
     
     - 请求类型：POST
@@ -801,16 +803,16 @@
 
 
 ### - 参数格式
-  {
-      "phone", "18899881188"
-  }
+	  {
+	      "phone", "18899881188"
+	  }
 
 ### - 请求响应数据格式
-  {
-    "code":"200"
-    ,"message":""
-    ,"imei":"123123213213213"   //学生机的imei，可以保存起来
-  }
+	  {
+	    "code":"200"
+	    ,"message":""
+	    ,"imei":"123123213213213"   //学生机的imei，可以保存起来
+	  }
 
 ### - 错误描述
 	
