@@ -15,9 +15,10 @@
 - [获取已绑定学生列表](#getChildList)
 - [获取学校列表](#getSchool) 
 - [获取班级列表](#a1) 
-- <a href="#a2" class="footnote-backref">加入班级接口???? </a>
+- [加入班级接口](#a2) 
+- 
 - <a href="#a3" class="footnote-backref">查询成绩接口 </a>
-- <a href="#a4" class="footnote-backref">查询考评接口？ </a>
+- [查询考评接口](#a4)
 - <a href="#a5" class="footnote-backref">查询考评详细接口 </a>
 - <a href="#a6" class="footnote-backref">查询通知接口 </a>
 - <a href="#a7" class="footnote-backref">查询作业接口 </a>
