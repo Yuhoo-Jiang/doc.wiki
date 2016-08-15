@@ -16,7 +16,6 @@
 - [获取学校列表](#getSchool) 
 - [获取班级列表](#a1) 
 - [加入班级接口](#a2) 
-- 
 - <a href="#a3" class="footnote-backref">查询成绩接口 </a>
 - [查询考评接口](#a4)
 - <a href="#a5" class="footnote-backref">查询考评详细接口 </a>
