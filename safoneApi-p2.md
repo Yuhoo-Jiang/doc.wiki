@@ -11,6 +11,9 @@
 - [注册接口](#a8) 
 - [发送手机短信验证码](#a9)
 - [登录接口](#a11)
+- [绑定学生机接口](#a12) 
+- [获取已绑定学生列表](#getChildList)
+- [获取学校列表](#getSchool) 
 - [获取班级列表](#a1) 
 - <a href="#a2" class="footnote-backref">加入班级接口???? </a>
 - <a href="#a3" class="footnote-backref">查询成绩接口 </a>
@@ -19,14 +22,13 @@
 - <a href="#a6" class="footnote-backref">查询通知接口 </a>
 - <a href="#a7" class="footnote-backref">查询作业接口 </a>
 - <a href="#a10" class="footnote-backref">密码找回接口 </a>
-- <a href="#a12" class="footnote-backref">绑定学生机接口 </a>
        
 ##  统一定义说明
        
 ### - 请求header参数
 
 	- accessToken：除登陆接口（使用token登录除外)、注册接口、短信发送接口外，其他接口调用时需将accessToken置于请header中，后面不再特殊说明。 
- 	- phone：当前家长手机号
+ 	
  	
 
 #### - 响应Code说明
@@ -49,7 +51,62 @@
 
 ##  接口定义  ##
 
-<a name="a1">ddd</a>
+
+<a name="getSchool"></a>
+
+###  》》获取学校列表 [Top](#top) 
+ 
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/school/list
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    
+### - 参数格式
+    schoolId=6
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>-</td><td>-</td>
+</tr>
+</tbody>
+</table>
+
+### - URL样例
+    http://www.safphone.com:8081/bizServer/service/v2/school/list
+
+### - 请求响应数据格式
+	{
+	    "code": "200",
+	    "list": [
+	        {
+	            "id": "1",
+	            "name": "西师附小"
+	        }
+	    ]
+	}
+#### - 班级对象说明
+
+<table>
+<thead>
+<th>属性 </th><th> 属性名称</th>
+</thead>
+<tbody>
+<tr>
+<td>id</td><td>学校ID</td></tr>
+<tr>
+<td>name</td><td>学校名称</td></tr>
+</tbody>
+</table>
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+<a name="a1"></a>
 
 ###  》》获取班级列表 [Top](#top) 
  
@@ -80,8 +137,8 @@
 	    "code": "200",
 	    "list": [
 	        {
-	            "classId": "1",
-	            "className": "班级名称"
+	            "id": "1",
+	            "name": "班级名称"
 	        }
 	    ]
 	}
@@ -153,7 +210,7 @@
 
 ##  》》查询成绩接口 [Top](#top)
 
-    - URL：http://www.safphone.com:8081/bizServer/service/v2/student/queryScore
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/student/queryScore
     
     - 请求类型：GET
     
@@ -170,13 +227,13 @@
 <td>studentId</td><td>学生ID</td><td> N </td><td></td>
 </tr>
 <tr>
-<td>examinId</td><td>考试ID</td><td> Y </td><td>某一类考试对应的ID</td>
+<td>-</td><td>-</td><td> - </td><td>-</td>
 </tr>
 </tbody>
 </table>
 
 ### - 参数格式
-    studentId=2234&examinId=1
+    studentId=2234
 
 <table>
 <thead>
@@ -197,15 +254,10 @@
 	    "code": "200",
 	    "list": [
 	        {
-	            "studentIdName": "李雷",
-	            "examinName": "数学期中考试",
-	            "examinStartTime": "2016-05-18 09:00:00",
-	            "score": "96.5"
-	        },
-	        {
-	           "studentIdName": "李雷",
-	           "examinName": "语文期中考试",
-	            "examinStartTime": "2016-05-18 09:00:00",
+	            "studentName": "李雷",
+	            "examineName": "数学期中考试",
+				"teacherName": "李老师",
+	            "createTime": "2016-05-18 09:00:00",
 	            "score": "96.5"
 	        }
 	    ]
@@ -219,11 +271,13 @@
 </thead>
 <tbody>
 <tr>
-<td>studentIdName</td><td>学生名称</td></tr>
+<td>studentName</td><td>学生名称</td></tr>
 <tr>
-<td>examinName</td><td>考试名称</td></tr>
+<td>examineName</td><td>考试名称</td></tr>
 <tr>
-<td>examinStartTime</td><td>考试时间</td></tr>
+<td>createTime</td><td>考试时间</td></tr>
+<tr>
+<td>teacherName</td><td>教师名称</td></tr>
 <tr>
 <td>score</td><td>成绩</td></tr>
 </tbody>
@@ -772,7 +826,7 @@
 	  {
 	    "code":"200"
 	    ,"message":"重新获取token"
-	    ,"accessToken":"12312321312sdfsdfdsfds",//客户端每次登陆成功需缓存一下，有可能更新
+	    ,"accessToken":"12312321312sdfsdfdsfds",//客户端每次登陆成功需缓存一下，有可能更新;后续所有请求以该token为准
 	  }
 
 ### - 错误描述
@@ -813,6 +867,75 @@
 	    ,"message":""
 	    ,"imei":"123123213213213"   //学生机的imei，可以保存起来
 	  }
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+
+<sup name="getChildList"></sup>
+##  》》获取已绑定学生列表接口 [Top](#top)
+
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/childList
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>-</td><td>-</td><td> - </td><td>-</td>
+</tr>
+</tbody>
+</table>
+
+
+### - 请求响应数据格式
+	{
+	    "code": "200",
+	    "list": [
+	        {
+	            "id": "432456",
+	            "imei": "43567890765432",
+	            "studentName": "小张"
+	        }
+	    ]
+	}
+
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td> 响应码,见Code说明</td>
+</tr>
+<tr>
+<td>list</td><td> 消息列表集合，见**学生对象**说明</td>
+</tr>
+</tbody>
+</table>
+
+###学生对象
+<table>
+<thead>
+<th>属性 </th><th> 属性名称</th>
+</thead>
+<tbody>
+<tr>
+<td>id</td><td>学生ID</td></tr>
+<tr>
+<td>studentName</td><td>学生名称,如果学生名称为空的情况下返回imei</td></tr>
+<tr>
+<td>imei</td><td>终端编号</td></tr>
+
+</tbody>
+</table>
 
 ### - 错误描述
 	
