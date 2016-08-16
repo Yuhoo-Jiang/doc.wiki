@@ -8,20 +8,35 @@
 
 ## 目录
 
+### 家长
 - [注册接口](#a8) 
-- [发送手机短信验证码](#a9)
 - [登录接口](#a11)
 - [绑定学生机接口](#a12) 
 - [获取已绑定学生列表](#getChildList)
+- [密码找回接口](#a10)
+
+###学生
+- [查询成绩接口](#a3)
+- [加入班级接口](#a2)
+- [查询作业接口](#a7)
+- [标记作业为已读](#markHomeworkAsRead)
+
+### 学校及班级
 - [获取学校列表](#getSchool) 
 - [获取班级列表](#a1) 
-- [加入班级接口](#a2) 
-- <a href="#a3" class="footnote-backref">查询成绩接口 </a>
+ 
+### 短信验证码
+- [发送手机短信验证码](#a9)
+
+### 考评(未实现)
 - [查询考评接口](#a4)
-- <a href="#a5" class="footnote-backref">查询考评详细接口 </a>
-- <a href="#a6" class="footnote-backref">查询通知接口 </a>
-- <a href="#a7" class="footnote-backref">查询作业接口 </a>
-- <a href="#a10" class="footnote-backref">密码找回接口 </a>
+- [查询考评详细接口](#a5)
+
+### 通知（未实现)
+- [查询通知接口](#a6)
+- [标记通知为已读](#markNoticeStatus)
+
+##
        
 ##  统一定义说明
        
@@ -559,7 +574,7 @@
 	
 	请参考【统一描述：响应Code说明】
 
- <sup name="a7"></sup>
+<sup name="a7"></sup>
 
 ##  》》查询作业接口 [Top](#top)
 
@@ -571,19 +586,25 @@
     
 ### - 参数格式
     studentId=8&page=1&pageSize=10
+
 <table>
 <thead>
-<th>参数 </th><th> 参数名称</th>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
 </thead>
 <tbody>
 <tr>
-<td>code</td><td> 响应码,见Code说明</td>
+<td>studentId</td><td> 学生ID</td><td>N</td><td></td>
 </tr>
 <tr>
-<td>list</td><td> 消息列表集合，见**消息对象**说明</td>
+<td>page</td><td>页码</td><td>Y</td><td>默认1</td>
+</tr>
+<tr>
+<td>pageSize</td><td>每页显示条数</td><td>Y</td><td>默认500</td>
 </tr>
 </tbody>
 </table>
+
+
 
 ### - URL样例
     http://www.safphone.com:8081/bizServer/service/v2/homework/list?studentId=8&page=1&pageSize=10
@@ -593,19 +614,94 @@
 	    "code": "200",
 	    "list": [
 	        {
-	            "homeworkId": "100",
+	            "id": "100",
+				"studentName":"磊磊",
+				"teacherName":"张老师",
 	            "title": "周一数学作业",
+				"content":"作业内容",
 	            "detailUrl": "http://www.safphone.com:8081/homework/100", //一张html页面，用webView显示
-	            "createTime": "2016-07-26 09:00:00",  //发布作业时间
-	        },
-	        {
-	            "homeworkId": "102",
-	            "title": "周二数学作业",
-	            "detailUrl": "http://www.safphone.com:8081/homework/102",
-	            "createTime": "2016-07-22 09:00:00",  //发布作业时间
+	            "arrangeTime": "2016-07-26 09:00:00",  //发布作业时间
+				"status":"1"
 	        }
 	    ]
 	}
+
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td> 响应码,见Code说明</td>
+</tr>
+<tr>
+<td>list</td><td> 作业列表集合</td>
+</tr>
+</tbody>
+</table>
+### 作业对象
+<table>
+<thead>
+<th>属性 </th><th> 属性名称</th>
+</thead>
+<tbody>
+<tr>
+<td>id</td><td>作业ID</td></tr>
+<tr>
+<td>studentName</td><td>学生名称,如果学生名称为空的情况下返回imei</td></tr>
+<tr>
+<td>teacherName</td><td>教师名称</td></tr>
+<tr>
+<td>title</td><td>作业标题</td></tr>
+<tr>
+<td>content</td><td>作业内容</td></tr>
+<tr>
+<td>detailUrl</td><td>作业详情URL</td></tr>
+<tr>
+<td>arrangeTime</td><td>作业发布时间</td></tr>
+<tr>
+<td>status</td><td>已读状态，0：未读，1：已读</td></tr>
+</tbody>
+</table>
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+<sup name="markHomeworkAsRead"></sup>
+
+##  》》标记作业为已读 [Top](#top)
+
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/homework/mark
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>id</td><td> 作业ID</td><td>N</td><td></td>
+</tr>
+
+</tbody>
+</table>
+
+
+
+### - URL样例
+    http://www.safphone.com:8081/bizServer/service/v2/homework/mark?id=1000
+
+### - 请求响应数据格式
+	{
+	    "code": "200",
+	    "message": ""
+	}
+
 
 ### - 错误描述
 	
