@@ -946,7 +946,7 @@
 </thead>
 <tbody>
 <tr>
-<td>phone</td><td>学生机号码</td><td> N </td><td>注：非家长手机号</td>
+<td>imei</td><td>学生机终端编号</td><td> N </td><td>IMEI</td>
 </tr>
 </tbody>
 </table>
@@ -954,14 +954,13 @@
 
 ### - 参数格式
 	  {
-	      "phone", "18899881188"
+	      "imei", "18899881188"
 	  }
 
 ### - 请求响应数据格式
 	  {
 	    "code":"200"
-	    ,"message":""
-	    ,"imei":"123123213213213"   //学生机的imei，可以保存起来
+	    ,"message":"
 	  }
 
 ### - 错误描述
