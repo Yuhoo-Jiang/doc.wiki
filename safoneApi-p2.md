@@ -1,6 +1,7 @@
 ## 文档说明
-    - 版本：1.0
+    - 版本：1.1
     - 更新说明：
+        - 201600818-版本1.1: 增加通知相关接口
         - 201600813-版本1.0: 初始版本
 
 
@@ -33,6 +34,7 @@
 - [查询考评详细接口](#a5)
 
 ### 通知（未实现)
+- [推送通知接口-教师版调用][#pushNotice]
 - [查询通知接口](#a6)
 - [标记通知为已读](#markNoticeStatus)
 
@@ -480,6 +482,39 @@
 	
 	请参考【统一描述：响应Code说明】
 
+
+<sup name="pushNotice"></sup>
+
+##  》》推送通知-教师版调用  [Top](#top)
+
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/notice/send
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    - 
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许空</th><th>参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>id</td><td>通知ID</td><td> N </td><td>多个id前用逗号分隔，如：1000,1001,1002</td>
+</tr>
+</tbody>
+</table> 
+
+### - 请求响应数据格式
+	{
+	    "code": "200",
+	    "message": ""
+	}
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
 <sup name="a6"></sup>
 
 ##  》》查询通知接口  [Top](#top)
@@ -499,11 +534,14 @@
 <tr>
 <td>studentId</td><td>学生ID</td><td> N </td><td></td>
 </tr>
+<tr>
+<td>stauts</td><td>是否已读</td><td> Y </td><td>不传或-1表示查询所有状态，0：查询未读，1：查询已读</td>
+</tr>
 </tbody>
 </table> 
    
 ### - 参数格式
-    page=1&pageSize=10&studentId=4875
+    ?studentId=4875&status=0
 <table>
 <thead>
 <th>参数 </th><th> 参数名称</th>
@@ -523,27 +561,25 @@
 
 ### - 请求响应数据格式
 	{
-	    "code": "200",
-	    "list": [
+	    "code":"200",
+	    "list":[
 	        {
-	            "noticeId": "100",
-	            "title": "下周放假",
-	            "content": "下周停电了，放假了",
-				"teacherName": "周老师",
-	            "link": "http://www.safphone.com:8081/download/test.zip",
-	            "noticeTime": "2016-07-26 09:00:00",
-	            "read": 0 
-	        },
-	        {
-	            "noticeId": "101",
-	            "title": "家长会",
-	            "content": "下下周家长会",
-	            "teacherName": "周老师",
-				"link": "http://www.safphone.com:8081/download/test.docx",
-	            "noticeTime": "2016-07-21 09:00:00",
-	            "read": 1 
+	            "content":"aaaaa",
+	            "createTime":"2016-07-15 13:02:08",
+	            "fileUrl":"http://www.safphone.com:8081/homework/fsdf",
+	            "id":"1000",
+	            "imei":"131754000571730",
+	            "imgUrl":"http://www.safphone.com:8081/homework/fdsf",
+	            "status":1,
+	            "studentId":"424796",
+	            "studentName":"1730",
+	            "teacherId":"1000",
+	            "teacherName":"Zhang",
+	            "title":"aaaaa"
 	        }
-	    ]
+	    ],
+	    "message":"",
+	    "totalCount":1
 	}
 
 #### - 通知对象说明
@@ -554,21 +590,72 @@
 </thead>
 <tbody>
 <tr>
-<td>noticeId</td><td>通知ID</td><td></td></tr>
+<td>id</td><td>通知ID</td><td></td></tr>
 <tr>
 <td>title</td><td>通知标题</td></tr>
 <tr>
 <td>content</td><td>通知内容</td><td></td></tr>
 <tr>
-<td>link</td><td>连接地址</td><td></td></tr>
+<td>studentId</td><td>学生ID</td><td></td></tr>
+<tr>
+<td>studentName</td><td>学生名称</td><td></td></tr>
+<tr>
+<td>teacherId</td><td>教师ID</td><td></td></tr>
 <tr>
 <td>teacherName</td><td>教师名称</td><td></td></tr>
 <tr>
-<td>noticeTime</td><td>发布时间</td><td></td></tr>
+<td>imei</td><td>学生机终端号</td><td></td></tr>
 <tr>
-<td>read</td><td>是否已读</td><td>1：已读，0：未读</td></tr>
+<td>imgUrl</td><td>图片地址</td><td>空或http地址</td></tr>
+<tr>
+<td>fileUrl</td><td>文件地址</td><td>空或http地址</td></tr>
+<tr>
+<td>status</td><td>是否已读</td><td>1：已读，0：未读</td></tr>
+<tr>
+<td>createTime</td><td>通知发布时间</td><td></td></tr>
+
 </tbody>
 </table>
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+<sup name="markNoticeStatus"></sup>
+
+##  》》标记通知为已读  [Top](#top)
+
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/notice/updateStatus
+    
+    - 请求类型：POST
+    - 
+    - Content-Type:application/json;charset=utf-8
+    
+    - 其他说明：
+    - 
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许空</th><th>参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>ids</td><td>通知ID集合</td><td> N </td><td>数组</td>
+</tr>
+</tbody>
+</table> 
+   
+### - 参数格式
+	{
+		ids:['1000','1001']
+	｝
+
+### - 请求响应数据格式
+	{
+	    "code": "200",
+	    "message":""
+	}
+
 
 ### - 错误描述
 	
