@@ -320,7 +320,7 @@
 </thead>
 <tbody>
 <tr>
-<td>studentId</td><td>学生ID</td><td> N </td><td></td>
+<td>-</td><td>-</td><td> - </td><td></td>
 </tr>
 </tbody>
 </table>
@@ -332,25 +332,21 @@
 
 ### - 请求响应数据格式
 	{
-	    "code": "200",
-	    "list": [
+	    "code":"200",
+	    "list":[
 	        {
-	            "studentIdName": "李雷",
-				"examinName":"期中考试",
-	            "teacherName": "袁腾飞",
-				"score":"70",
-	            "comment": "学历努力，上课不睡觉",
-	            "commentTime": "2016-05-18 09:00:00" //考评时间
+	            "avgScore":"4.1",
+	            "content":"考试不及格",
+	            "createTime":"2016-07-15 13:02:08",
+	            "id":"1000",
+	            "imei":"131754000571730",
+	            "photo":"",
+	            "studentId":"424796",
+	            "studentName":"131754000571730",
+	            "teacherName":"Zhang"
 	        },
-	        {
-	            "studentIdName": "李雷",
-				"examinName":"期中考试",
-	            "teacherName": "易中天",
-				"score":"90",
-	            "comment": "学历努力，上课不睡觉，爱体育锻炼",
-	            "commentTime": "2016-05-18 09:00:00" //考评时间
-	        }
-	    ]
+	    "message":"",
+	    
 	}
 
 <table>
@@ -375,17 +371,21 @@
 </thead>
 <tbody>
 <tr>
-<td>studentIdName</td><td>学生名称</td></tr>
+<td>id</td><td>考评ID</td></tr>
 <tr>
-<td>examinName</td><td>考试名称</td></tr>
+<td>studentName</td><td>学生名称</td></tr>
 <tr>
 <td>teacherName</td><td>教师名称</td></tr>
 <tr>
-<td>score</td><td>评分</td></tr>
+<td>avgScore</td><td>平均评分</td></tr>
 <tr>
-<td>comment</td><td>教师评语</td></tr>
+<td>content</td><td>教师评语</td></tr>
 <tr>
-<td>commentTime</td><td>评价时间</td></tr>
+<td>photo</td><td>学生头像地址</td></tr>
+<tr>
+<td>studentId</td><td>学生ID</td></tr>
+<tr>
+<td>createTime</td><td>考评时间</td></tr>
 </tbody>
 </table>
 
@@ -410,38 +410,33 @@
 </thead>
 <tbody>
 <tr>
-<td>imei</td><td>学生ID（终端编号)</td><td> N </td><td>学生对应的终端编号</td>
-</tr>
-<tr>
-<td>examinId</td><td>考试ID</td><td> Y </td><td>某一类考试对应的ID</td>
+<td>evaluationId</td><td>考评ID</td><td> N </td><td></td>
 </tr>
 </tbody>
 </table>
 ### - 参数格式
-    studentName=李雷&&page=1&pageSize=10&imei=135265354875
+    evaluationId=1000
 
 ### - URL样例
-    http://www.safphone.com:8081/bizServer/service/v2/student/queryExamCommentDetail?imei=135265354875&examinId=1
+    http://www.safphone.com:8081/bizServer/service/v2/student/queryExamCommentDetail?evaluationId=1000
 
 ### - 请求响应数据格式
 	{
-	    "code": "200",
-	    "list": [
+	    "code":"200",
+	    "content":"考试不及格",
+	    "createTime":"2016-07-15 13:02:08",
+	    "details":[
 	        {
-	            "studentIdName": "李雷",
-				"examinName":"期中考试",
-	            "teacherName": "袁腾飞",
-	            "comment": "学历努力，上课不睡觉",
-	            "commentTime": "2016-05-18 09:00:00" //考评时间
+	            "itemName":"品德",
+	            "score":"5"
 	        },
 	        {
-	            "studentIdName": "李雷",
-				"examinName":"期中考试",
-	            "teacherName": "易中天",
-	            "comment": "学历努力，上课不睡觉，爱体育锻炼",
-	            "commentTime": "2016-05-18 09:00:00" //考评时间
+	            "itemName":"体育",
+	            "score":"4.8"
 	        }
-	    ]
+	    ],
+	    "studentName":"131754000571730",
+	    "teacherName":"Zhang"
 	}
 
 <table>
@@ -453,28 +448,28 @@
 <td>code</td><td> 响应码,见Code说明</td>
 </tr>
 <tr>
-<td>list</td><td> 成绩列表集合，见**考评对象**说明</td>
+<td>list</td><td> 成绩列表集合，见**考评详情对象**说明</td>
 </tr>
 </tbody>
 </table>
 
-#### - 考评对象说明
+#### - 考评详情对象说明
 
 <table>
 <thead>
-<th>属性 </th><th> 属性名称</th>
+<th>属性 </th><th> 属性名称</th><th>说明</th>
 </thead>
 <tbody>
 <tr>
-<td>studentIdName</td><td>学生名称</td></tr>
+<td>studentName</td><td>学生名称</td><td></td></tr>
 <tr>
-<td>examinName</td><td>考试名称</td></tr>
+<td>content</td><td>教师评语</td><td></td></tr>
 <tr>
-<td>teacherName</td><td>教师名称</td></tr>
+<td>teacherName</td><td>教师名称</td><td></td></tr>
 <tr>
-<td>comment</td><td>教师评语</td></tr>
+<td>createTime</td><td>考评时间</td><td></td></tr>
 <tr>
-<td>commentTime</td><td>评价时间</td></tr>
+<td>details</td><td>各项考评详细</td><td>数组：包含各项考评名称、评分</td></tr>
 </tbody>
 </table>
 
