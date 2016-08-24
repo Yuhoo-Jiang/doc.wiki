@@ -1,6 +1,7 @@
 ## 文档说明
-    - 版本：1.2
+    - 版本：1.3
     - 更新说明：
+        - 201600824-版本1.3: 调整[绑定学生机接口]、新增[获取已绑定学生机列表接口]、调整【加入班级接口】
         - 201600819-版本1.2: 增加考评相关接口
         - 201600818-版本1.1: 增加通知相关接口
         - 201600813-版本1.0: 初始版本
@@ -13,8 +14,9 @@
 ### 家长
 - [注册接口](#a8) 
 - [登录接口](#a11)
-- [绑定学生机接口](#a12) 
-- [获取已绑定学生列表](#getChildList)
+- [绑定学生机接口](#a12)
+- [获取学生机列表接口](#getClientList)
+- [获取学生列表](#getChildList)  
 - [密码找回接口](#a10)
 
 ###学生
@@ -185,8 +187,10 @@
     - URL：http://www.safphone.com:8081/bizServer/service/v2/school/classes/join
     
     - 请求类型：POST
+    
     - Content-Type:application/json;charset=utf-8
-    - 其他说明：
+    
+    - 其他说明：按学生姓名和学号匹配，匹配成功直接加入班级并建立家长与学生的关系
     
 
 ### - 请求参数
@@ -199,18 +203,19 @@
 <td>classId</td><td>班级ID</td><td> N </td><td></td>
 </tr>
 <tr>
-<td>studentId</td><td>学生ID</td><td> N </td><td>学生对应的终端的ID</td>
+<td>studentName</td><td>学生姓名</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>studentNo</td><td>学生学号</td><td> N </td><td></td>
 </tr>
 </tbody>
 </table>
 
-### - URL样例
-    http://www.safphone.com:8081/bizServer/service/v2/school/classes/join
-
 ### - 参数格式
 	  {
-	    ,"classId":"100",
-	    ,"studentId":"1234"
+	    "classId":"100"
+	    ,"studentName":"yuhoo"
+		,"studentNo":"88888888"
 	  }
 
 ### - 请求响应数据格式
@@ -1015,7 +1020,7 @@
 <sup name="a12"></sup>
 
 ##  》》绑定学生机  [Top](#top)
-    - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/bindChild
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/bindChildClient
     
     - 请求类型：POST
     - Content-Type:application/json;charset=utf-8
@@ -1042,9 +1047,101 @@
 
 ### - 请求响应数据格式
 	  {
-	    "code":"200"
-	    ,"message":"
-	  }
+	    "code":"200",
+	    "list":[
+	        {
+	            "imei":"861234567899003",
+	            "studentId":"424741",
+	            "studentName":"9003"
+	        }
+	    ],
+	    "message":"",
+	    "totalCount":0
+	}
+###List集合对象说明
+<table>
+<thead>
+<th>属性 </th><th> 属性名称</th>
+</thead>
+<tbody>
+<tr>
+<td>studentId</td><td>学生ID</td></tr>
+<tr>
+<td>studentName</td><td>学生名称，可能为空</td></tr>
+<tr>
+<td>imei</td><td>终端编号</td></tr>
+
+</tbody>
+</table>
+
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+<sup name="getClientList"></sup>
+##  》》获取学生机列表接口 [Top](#top)
+
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/getClientList
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>-</td><td>-</td><td> - </td><td>-</td>
+</tr>
+</tbody>
+</table>
+
+
+### - 请求响应数据格式
+	{
+	    "code": "200",
+	    "list": [
+	        {
+	            "imei":"861234567899003",
+	            "studentId":"424741",
+	            "studentName":"9003"
+	        }
+	    ]
+	}
+
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td> 响应码,见Code说明</td>
+</tr>
+<tr>
+<td>list</td><td> 消息列表集合，见**集合对象**说明</td>
+</tr>
+</tbody>
+</table>
+
+###List集合对象说明
+<table>
+<thead>
+<th>属性 </th><th> 属性名称</th>
+</thead>
+<tbody>
+<tr>
+<td>studentId</td><td>学生ID</td></tr>
+<tr>
+<td>studentName</td><td>学生名称，可能为空</td></tr>
+<tr>
+<td>imei</td><td>终端编号</td></tr>
+
+</tbody>
+</table>
 
 ### - 错误描述
 	
@@ -1052,7 +1149,7 @@
 
 
 <sup name="getChildList"></sup>
-##  》》获取已绑定学生列表接口 [Top](#top)
+##  》》获取学生列表 [Top](#top)
 
     - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/childList
     
