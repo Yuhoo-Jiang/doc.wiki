@@ -1,6 +1,8 @@
 ## 文档说明
-    - 版本：1.4
+    - 版本：1.5
     - 更新说明：
+        - 201600827-版本1.5:
+        	-  新增【解除学生机绑定关系】接口
         - 201600825-版本1.4: 
 	        - [绑定学生机接口]增加nickname参数
 	        - 新增[设置学生机别名]接口
@@ -22,6 +24,7 @@
 - [绑定学生机接口](#a12)
 - [设置学生机别名](#setClientNickname)
 - [获取学生机列表接口](#getClientList)
+- [解除学生机绑定关系](#unbindStudentClient)
 - [获取学生列表](#getChildList)  
 - [密码找回接口](#a10)
 
@@ -1092,6 +1095,69 @@
 	
 	请参考【统一描述：响应Code说明】
 
+
+<sup name="unbindStudentClient"></sup>
+
+##  》》解除学生机绑定关系  [Top](#top)
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/unbindChildClient
+    
+    - 请求类型：POST
+    - Content-Type:application/json;charset=utf-8
+    - 其他说明：
+    
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>imei</td><td>学生机终端编号</td><td> N </td><td>IMEI</td>
+</tr>
+</tbody>
+</table>
+
+
+### - 参数格式
+	  {
+	      "imei", "18899881188"
+	  }
+
+### - 请求响应数据格式
+	  {
+	    "code":"200",
+	    "list":[
+	        {
+	            "imei":"861234567899003",
+	            "studentId":"424741",
+	            "nickname":"9003"
+	        }
+	    ],
+	    "message":"",
+	    "totalCount":0
+	}
+###List集合对象说明
+<table>
+<thead>
+<th>属性 </th><th> 属性名称</th>
+</thead>
+<tbody>
+<tr>
+<td>studentId</td><td>学生ID</td></tr>
+<tr>
+<td>nickname</td><td>学生机别名</td></tr>
+<tr>
+<td>imei</td><td>终端编号</td></tr>
+
+</tbody>
+</table>
+
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
 <sup name="setClientNickname"></sup>
 
 ##  》》设置学生机别名  [Top](#top)
@@ -1331,3 +1397,5 @@
 	    "releaseNote":"<B>更新内容</B>",
 	    "version":"4"
 	}
+
+
