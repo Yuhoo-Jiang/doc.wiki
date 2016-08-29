@@ -1,6 +1,8 @@
 ## 文档说明
-    - 版本：1.6
+    - 版本：1.7
     - 更新说明：
+        - 201600827-版本1.7:
+	        - 【获取学生机列表】增加serverdate、expiredstatus、phonenumber、alias返回值
         - 201600827-版本1.6:
 	        - 学生加入班级时判断重名情况（详见接口描述）
         - 201600827-版本1.5:
@@ -1267,14 +1269,22 @@
 
 ### - 请求响应数据格式
 	{
-	    "code": "200",
-	    "list": [
+	    "code":"200",
+	    "list":[
 	        {
-	            "imei":"861234567899003",
-	            "studentId":"424741",
-	            "nickname":"9003"
+	            "alias":"",
+	            "expiredstatus":-1,
+	            "imei":"863879020005784",
+	            "nickname":"",
+	            "parentId":"1000",
+	            "phonenumber":"13812345678",
+	            "serverdate":"",
+	            "studentId":"516188",
+	            "username":"5784"
 	        }
-	    ]
+	    ],
+	    "message":"",
+	    "totalCount":0
 	}
 
 <table>
@@ -1301,6 +1311,21 @@
 <td>studentId</td><td>学生ID</td></tr>
 <tr>
 <td>nickname</td><td>学生机别名</td></tr>
+<tr>
+<td>alias</td><td>同nickname，用于兼容旧版程序</td></tr>
+<tr>
+<td>phonenumber</td><td>学生手机号</td></tr>
+<tr>
+<td>serverdate</td><td>服务到期时间，可能为空</td></tr>
+<tr>
+<td>expiredstatus</td><td>
+	1：未到期</br>
+	0：离服务到期时间小于等于7天，app端须提醒用户</br>
+	-1：服务已过期，app端需提交用户缴费，并跳转至缴费界面
+</td></tr>
+<tr>
+<td>username</td><td>旧版本的登录用户名</td></tr>
+
 <tr>
 <td>imei</td><td>终端编号</td></tr>
 
