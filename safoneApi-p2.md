@@ -1,6 +1,9 @@
 ## 文档说明
-    - 版本：1.7
+    - 版本：1.8
     - 更新说明：
+        - 201600830-版本1.8:
+	        - 新增【密码修改接口】
+	        - 学生机绑定数据限制，最多4个
         - 201600829-版本1.7:
 	        - 【获取学生机列表】增加serverdate、expiredstatus、phonenumber、alias返回值
         - 201600827-版本1.6:
@@ -30,6 +33,7 @@
 - [获取学生机列表接口](#getClientList)
 - [解除学生机绑定关系](#unbindStudentClient)
 - [获取学生列表](#getChildList)  
+- [密码修改接口](#changePassword)
 - [密码找回接口](#a10)
 
 ###学生
@@ -965,6 +969,49 @@
 	  {
 	      "phone": "18899881188",
 	      "verifyCode", "8899",
+	      "newPassword":"888888"
+	  }
+
+### - 请求响应数据格式
+	  {
+	    "code":"200"
+	    ,"message":""
+	  }
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
+
+<sup name="changePassword"></sup>
+
+##  》》密码修改接口  [Top](#top)
+
+    - URL：http://www.safphone.com:8081/bizServer/service/v2/parent/changePassword
+    
+    - 请求类型：POST
+    - Content-Type:application/json;charset=utf-8
+    - 其他说明：
+    
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>password</td><td>原始密码</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>newPassword</td><td>新密码</td><td> N </td><td></td>
+</tr>
+
+</tbody>
+</table>
+
+### - 参数格式
+	  {
+	      "password", "8899",
 	      "newPassword":"888888"
 	  }
 
