@@ -854,7 +854,7 @@
 <td>phone</td><td>手机号</td><td> N </td><td></td>
 </tr>
 <tr>
-<td>name</td><td>家长姓名</td><td> N </td><td></td>
+<td>name</td><td>家长姓名</td><td> Y </td><td></td>
 </tr>
 <tr>
   <td>password</td><td>密码</td><td> N </td><td>-</td>
