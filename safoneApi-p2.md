@@ -1,6 +1,8 @@
 ## 文档说明
-    - 版本：1.9
+    - 版本：2.0
     - 更新说明：
+        - 201600908-版本2.0:
+	        - 增加客户端注销接口
         - 201600831-版本1.9:
 	        - 家长注册增加姓名字段
 	        - 统一说明增加【推送消息类型说明】：教师通知（7）考勤通知（8）
@@ -63,6 +65,7 @@
 
 ### 旧版接口
 - [安卓版本检测](#checkVersion)
+- [客户端注销接口](#clientLogout)
 
 ## 
        
@@ -750,7 +753,7 @@
 				"teacherName":"张老师",
 	            "title": "周一数学作业",
 				"content":"作业内容",
-	            "detailUrl": "http://www.safphone.com:8081/homework/100", //一张html页面，用webView显示
+	            "detailUrl": "http://www.safphone.com:8081/homework/100", //多个地址间用逗号‘,’分隔
 	            "arrangeTime": "2016-07-26 09:00:00",  //发布作业时间
 				"status":"1"
 	        }
@@ -787,7 +790,7 @@
 <tr>
 <td>content</td><td>作业内容</td></tr>
 <tr>
-<td>detailUrl</td><td>作业详情URL</td></tr>
+<td>detailUrl</td><td>作业详情URL,多个地址间用逗号‘,’分隔</td></tr>
 <tr>
 <td>arrangeTime</td><td>作业发布时间</td></tr>
 <tr>
@@ -1498,5 +1501,64 @@
 	    "releaseNote":"<B>更新内容</B>",
 	    "version":"4"
 	}
+
+<sup name="clientLogout"></sup>
+
+##  》》客户端注销接口 [Top](#top)
+
+    - URL：http://120.76.43.225:8081/bizServer/service/client/logout
+    
+    - 请求类型：POST
+
+	- Content-Type:application/json;charset=utf-8
+    
+    - 其他说明：
+	    
+    
+
+### - 请求参数
+
+<table>
+<thead>
+<th>参数</th> <th>参数名称</th> <th>允许为空</th><th>参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>imei</td><td>终端编号</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>pushId</td><td>个推ID</td><td> N </td><td></td>
+</tr>
+</table>
+### - 参数格式
+    {
+		"imei":"863879020003979"
+		,"pushId":"f850dffeb4d2a4432b059f396163092e"
+	}
+
+### - 请求响应数据格式
+	{
+		"code":"200"
+		,"message":""
+	}
+
+### - 请求响应参数及格式
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td> 响应码,见Code说明</td>
+</tr>
+<tr>
+<td>message</td><td>响应描述</td>
+</tr>
+</tbody>
+</table>
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
 
 
