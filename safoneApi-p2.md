@@ -1679,7 +1679,7 @@
 
 ##  》》标记考勤记录为已读 [Top](#top)
 
-    - URL：http://120.76.43.225:8081/bizServer/service/checkin/read
+    - URL：http://120.76.43.225:8081/bizServer/service/user/checkin/read
     
     - 请求类型：GET
     
@@ -1700,7 +1700,7 @@
 </table>
 
 ### - URL样例
-    http://120.76.43.225:8081/bizServer/service/checkin/read?id=10012
+    http://120.76.43.225:8081/bizServer/service/user/checkin/read?id=10012
   
   
 ### - 请求响应数据格式
@@ -1714,7 +1714,7 @@
 
 ##  》》标记所有考勤记录为已读 [Top](#top)
 
-    - URL：http://120.76.43.225:8081/bizServer/service/checkin/readAll
+    - URL：http://120.76.43.225:8081/bizServer/service/user/checkin/readAll
     
     - 请求类型：GET
     
