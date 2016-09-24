@@ -3,6 +3,8 @@
     - 更新说明：
         - 20160924-版本2.3:
 	        - [查询考评接口] 增加studentId
+	        - 新增【APP端报活接口】
+	        - 优化【登录接口】：只允许一个用户登陆提示“该用户已登陆”
         - 20160911-版本2.3:
 	        - 旧版[考勤列表接口]
 		        - 增加status查询参数
@@ -55,6 +57,7 @@
 - [获取学生列表](#getChildList)  
 - [密码修改接口](#changePassword)
 - [密码找回接口](#a10)
+- [APP端报活接口](#clientAlive)
 
 ###学生
 - [查询成绩接口](#a3)
@@ -85,6 +88,7 @@
 - [标记考勤记录为已读](#readCheckinLog)
 - [标记**所有**考勤记录为已读](#readAllCheckinLog)
 - [获取未读消息总数](#getUnreadCnt)
+
 
 ## 
        
@@ -1797,3 +1801,41 @@
 
 </tbody>
 </table>
+
+
+
+<sup name="clientAlive"></sup>
+
+##  》》APP端报活接口 [Top](#top)
+
+    - URL：http://120.76.43.225:8081/bizServer/service/client/alive
+    
+    - 请求类型：GET
+    
+    - 其他说明： 
+	    - 客户端需每【30秒】调用一次本接口；以告知服务端该用户处于活动状态。
+	    - 超过【1分钟】未报活服务器将销毁凭证；
+    
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>accessToken</td><td>访问凭证</td><td> Y</td><td>置于header中</td>
+</tr>
+
+</tbody>
+</table>
+
+### - URL样例
+    http://120.76.43.225:8081/bizServer/service/client/alive  
+  
+### - 请求响应数据格式
+	{
+		"code":"200"
+		,"message":""
+	}
+
