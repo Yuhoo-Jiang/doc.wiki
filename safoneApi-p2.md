@@ -3,6 +3,7 @@
     - 更新说明：
         - 20160927-版本2.4:
 	        - [查询作业接口] [查询通知接口]增加科目属性
+	        - [查询考评接口] 增加“学生”号返回
         - 20160924-版本2.3:
 	        - [查询考评接口] 增加studentId
         - 20160911-版本2.3:
@@ -419,6 +420,7 @@
 	            "imei":"131754000571730",
 	            "photo":"",
 	            "studentId":"424796",
+				"studentNo":"0000000000",
 	            "studentName":"131754000571730",
 	            "teacherName":"Zhang"
 	        },
@@ -461,6 +463,9 @@
 <td>photo</td><td>学生头像地址</td></tr>
 <tr>
 <td>studentId</td><td>学生ID</td></tr>
+<tr>
+<td>studentNo</td><td>学生号</td></tr>
+
 <tr>
 <td>createTime</td><td>考评时间</td></tr>
 </tbody>
