@@ -1,6 +1,8 @@
 ## 文档说明
-    - 版本：2.3
+    - 版本：2.4
     - 更新说明：
+        - 20160924-版本2.4:
+	        - [查询作业接口] [查询通知接口]增加科目属性
         - 20160924-版本2.3:
 	        - [查询考评接口] 增加studentId
         - 20160911-版本2.3:
@@ -645,6 +647,7 @@
 	            "studentName":"1730",
 	            "teacherId":"1000",
 	            "teacherName":"Zhang",
+				"teacherSpeciality":"数学",
 	            "title":"aaaaa",
 				"type":1
 	        }
@@ -674,6 +677,8 @@
 <td>teacherId</td><td>教师ID</td><td></td></tr>
 <tr>
 <td>teacherName</td><td>教师名称</td><td></td></tr>
+<tr>
+<td>teacherSpeciality</td><td>科目</td><td></td></tr>
 <tr>
 <td>imei</td><td>学生机终端号</td><td></td></tr>
 <tr>
@@ -777,6 +782,7 @@
 	            "id": "100",
 				"studentName":"磊磊",
 				"teacherName":"张老师",
+				"teacherSpeciality":"数学",
 	            "title": "周一数学作业",
 				"content":"作业内容",
 	            "detailUrl": "http://www.safphone.com:8081/homework/100", //多个地址间用逗号‘,’分隔
@@ -811,6 +817,8 @@
 <td>studentName</td><td>学生名称,如果学生名称为空的情况下返回imei</td></tr>
 <tr>
 <td>teacherName</td><td>教师名称</td></tr>
+<tr>
+<td>teacherSpeciality</td><td>科目</td></tr>
 <tr>
 <td>title</td><td>作业标题</td></tr>
 <tr>
