@@ -1,6 +1,8 @@
 ## 文档说明
-    - 版本：2.4
+    - 版本：2.5
     - 更新说明：
+        - 20160928-版本2.5:
+	        - 新增[获取环信好友] 接口
         - 20160927-版本2.4:
 	        - [查询作业接口] [查询通知接口]增加科目属性
 	        - [查询考评接口] 增加“学生”号返回
@@ -59,6 +61,7 @@
 - [密码修改接口](#changePassword)
 - [密码找回接口](#a10)
 - [APP端报活接口(**未启用**)](#clientAlive)
+- [获取环信好友](#getFriends)
 
 ###学生
 - [查询成绩接口](#a3)
@@ -1850,3 +1853,69 @@
 		,"message":""
 	}
 
+
+
+
+<sup name="getFriends"></sup>
+
+##  》》获取环信好友 [Top](#top)
+
+    - URL：http://120.76.43.225:8081/bizServer/service/parent/get/friends
+    
+    - 请求类型：GET
+    
+    - 其他说明：
+    
+
+### - 请求参数
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th><th> 允许为空</th><th> 参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>accessToken</td><td>认证标识</td><td> N</td><td>置于Header中</td>
+</tr>
+
+</tbody>
+</table>
+
+### - URL样例
+
+    http://120.76.43.225:8081/bizServer/service/parent/get/friends?phone=135265354876&page=1&pageSize=10
+  
+  
+### - 请求响应数据格式
+	{
+		"code":"200"
+		,"list":[
+			{
+				"teacherId":"1380"
+				,"phone":"18166465622"
+				,"name":"\u77f3\u5e06"
+				,"sex":"1"
+				,"avatar":null
+				,"subject":"\u5386\u53f2"
+			}
+		]
+		,"message":""
+	}
+
+
+
+#### - List对象说明
+
+<table>
+<thead>
+<th>属性 </th><th> 属性名称</th>
+</thead>
+<tbody>
+<tr>
+<td>teacherId</td><td>教师ID</td></tr>
+<tr><td>phone</td><td>教师联系电话</td></tr>
+<tr><td>name</td><td>教师姓名</td></tr>
+<tr><td>sex</td><td>性别：1-男，2-女</td></tr>
+<tr><td>avatr</td><td></td></tr>
+<tr><td>subject</td><td>教学科目</td></tr>
+</tbody>
+</table>
