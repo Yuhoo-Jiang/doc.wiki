@@ -1860,7 +1860,7 @@
 
 ##  》》获取环信好友 [Top](#top)
 
-    - URL：http://120.76.43.225:8081/bizServer/service/parent/get/friends
+    - URL：http://120.76.43.225:8081/bizServer/service/v2/parent/get/friends
     
     - 请求类型：GET
     
@@ -1882,7 +1882,7 @@
 
 ### - URL样例
 
-    http://120.76.43.225:8081/bizServer/service/parent/get/friends?phone=135265354876&page=1&pageSize=10
+    http://120.76.43.225:8081/bizServer/service/v2/parent/get/friends?phone=135265354876&page=1&pageSize=10
   
   
 ### - 请求响应数据格式
