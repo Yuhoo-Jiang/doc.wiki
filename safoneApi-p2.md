@@ -1,6 +1,8 @@
 ## 文档说明
-    - 版本：2.6
+    - 版本：2.7
     - 更新说明：
+        - 20161014-版本2.7:
+	        - 新增【设置血缘关系】接口
         - 20161006-版本2.6:
 	        - [家长登陆接口] 返回结果**增加**返回已绑定学生信息（学生ID、学生机IMEI）
 	        - [加入班级接口] 返回结果**增加**学生机IMEI和学生ID信息
@@ -65,6 +67,7 @@
 - [密码找回接口](#a10)
 - [APP端报活接口(**未启用**)](#clientAlive)
 - [获取环信好友](#getFriends)
+- [设置血缘关系接口](#setSlibship)
 
 ###学生
 - [查询成绩接口](#a3)
@@ -1928,3 +1931,69 @@
 <tr><td>subject</td><td>教学科目</td></tr>
 </tbody>
 </table>
+
+
+
+<sup name="setSlibship"></sup>
+
+##  》》设置血缘关系接口 [Top](#top)
+
+    - URL：http://120.76.43.225:8081/bizServer/service/v2/parent/setSlibship
+    
+    - 请求类型：POST
+
+	- Content-Type:application/json;charset=utf-8
+    
+    - 其他说明：
+	    
+		-- accessToken需放置于Header中
+    
+
+### - 请求参数
+
+<table>
+<thead>
+<th>参数</th> <th>参数名称</th> <th>允许为空</th><th>参数说明</th>
+</thead>
+<tbody>
+<tr>
+<td>studentId</td><td>学生ID</td><td> N </td><td></td>
+</tr>
+<tr>
+<td>sibship</td><td>血缘关系</td><td> N </td><td>枚举定义：爸爸(1)妈妈(2)爷爷(3)奶奶(4)外公(5)外婆(6)其他(20)</td>
+</tr>
+<tr>
+<td>sibshipName</td><td>血缘关系</td><td> N </td><td>sibship为【其他(20)】 时，客户端自定义关系</td>
+</tr>
+</table>
+### - 参数格式
+    {
+		"studentId":"1150"
+		,"sibship":"1"
+		,"sibshipName":""
+	}
+
+### - 请求响应数据格式
+	{
+		"code":"200"
+		,"message":""
+	}
+
+### - 请求响应参数及格式
+<table>
+<thead>
+<th>参数 </th><th> 参数名称</th>
+</thead>
+<tbody>
+<tr>
+<td>code</td><td> 响应码,见Code说明</td>
+</tr>
+<tr>
+<td>message</td><td>响应描述</td>
+</tr>
+</tbody>
+</table>
+
+### - 错误描述
+	
+	请参考【统一描述：响应Code说明】
